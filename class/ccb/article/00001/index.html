@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCBC 委员长关于班级通货膨胀问题的报告</title>
+<style>
+  body {
+    margin: 0;
+    background: #fff;
+    color: #222;
+  }
+
+  #toolbar {
+    padding: 7px 12px;
+    border-bottom: 1px solid #d5d5d5;
+    background: #f7f7f7;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 3px 10px;
+    background: #f5f5f5;
+    border: 1px solid #aaa;
+    border-radius: 2px;
+    color: #222;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #ececec;
+    border-color: #888;
+  }
+
+  button:active {
+    background: #e2e2e2;
+  }
+
+  input[type="text"] {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 3px 6px;
+    width: 130px;
+    border: 1px solid #aaa;
+    border-radius: 2px;
+    background: #fff;
+    color: #222;
+  }
+
+  #sizeLabel,
+  #wordCount {
+    font-size: 12px;
+    color: #666;
+  }
+
+  #wordCount {
+    margin-left: auto;
+  }
+
+  #toc {
+    display: none;
+    margin: 10px 12px;
+    padding: 8px 10px;
+    max-height: 210px;
+    overflow: auto;
+    border: 1px solid #ccc;
+    background: #fbfbfb;
+    font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+  }
+
+  #toc a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #toc a:hover {
+    text-decoration: underline;
+  }
+
+  #content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 8px 20px 48px;
+    font-family: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+    line-height: 1.9;
+  }
+
+  #content h1,
+  #content h2,
+  #content h3,
+  #content h4 {
+    margin: 1.3em 0 0.6em;
+    line-height: 1.45;
+  }
+
+  #content p {
+    margin: 0 0 1em;
+  }
+
+  #content blockquote {
+    margin: 1em 0;
+    padding-left: 1em;
+    border-left: 3px solid #999;
+    color: #444;
+  }
+
+  #content ul,
+  #content ol {
+    margin: 0 0 1em;
+    padding-left: 1.6em;
+  }
+
+  #content code {
+    padding: 0 3px;
+    background: #f0f0f0;
+  }
+
+  mark {
+    background: #ff0;
+    color: #000;
+  }
+
+  #progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    height: 2px;
+    width: 0;
+    background: #666;
+  }
+
+  #btnTop {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    display: none;
+  }
+
+  body.dark {
+    background: #1b1b1b;
+    color: #ddd;
+  }
+
+  body.dark #toolbar {
+    background: #232323;
+    border-color: #444;
+  }
+
+  body.dark button {
+    background: #2d2d2d;
+    border-color: #555;
+    color: #ddd;
+  }
+
+  body.dark button:hover {
+    background: #3a3a3a;
+  }
+
+  body.dark input[type="text"] {
+    background: #2d2d2d;
+    border-color: #555;
+    color: #ddd;
+  }
+
+  body.dark #toc {
+    background: #232323;
+    border-color: #444;
+  }
+
+  body.dark #content blockquote {
+    color: #bbb;
+  }
+
+  body.dark #content code {
+    background: #3a3a3a;
+  }
+
+  body.dark #sizeLabel,
+  body.dark #wordCount {
+    color: #999;
+  }
+
+  @media print {
+    #toolbar,
+    #toc,
+    #progress,
+    #btnTop {
+      display: none !important;
+    }
+
+    body {
+      background: #fff;
+      color: #000;
+    }
+
+    #content {
+      max-width: none;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="toolbar">
+  <button id="btnMinus">A−</button>
+  <span id="sizeLabel">16px</span>
+  <button id="btnPlus">A+</button>
+  <button id="btnReset" data-i18n="reset">重置</button>
+  <button id="btnPrint" data-i18n="print">打印</button>
+  <button id="btnCopy" data-i18n="copy">复制全文</button>
+  <button id="btnDownloadMd" data-i18n="downloadMd">下载MD</button>
+  <button id="btnDownloadTxt" data-i18n="downloadTxt">下载TXT</button>
+  <button id="btnDownloadHtml" data-i18n="downloadHtml">下载HTML</button>
+  <button id="btnToc" data-i18n="toc">目录</button>
+  <button id="btnDark" data-i18n="dark">暗色</button>
+  <button id="btnFullscreen" data-i18n="fullscreen">全屏</button>
+  <button id="btnLang">EN</button>
+  <input id="searchInput" type="text" placeholder="搜索...">
+  <button id="btnSearch" data-i18n="search">搜索</button>
+  <button id="btnClearSearch" data-i18n="clear">清除</button>
+  <span id="wordCount"></span>
+</div>
+
+<div id="toc"></div>
+
+<div id="content"></div>
+
+<button id="btnTop">↑ 顶部</button>
+
+<script type="text/markdown" id="md-zh">
+# CCBC 委员长关于班级通货膨胀问题的报告
+
+各位同学、各位委员、各位湿纸巾持有者：
+
+大家好。
+
+首先声明，CCB 的全称为 **Class Central Bank**，即班级中央银行，与中国工商银行无隶属关系。CCBC 为 **Class Central Bank Committee**，即班级中央银行委员会。CCB 不设营业网点及自动取款设备，仅配置复印机一台，并由若干委员分别保管黄金。
+
+过去一段时间，本班经历了建班以来最严重的通货膨胀。旧版 ClassCoin 由货币贬值为纸张，继而贬值为某同学在家复印所得之信仰。经查，一名同学私自复印 ClassCoin 并投入流通，事实上充当“地下央行行长”。CCBC 对此予以强烈谴责，并郑重声明：**复印机不是印钞机，A4 纸不构成黄金背书。**
+
+## 一、当前形势
+
+（一）旧版 ClassCoin 已丧失信用。其历史地位大致相当于一张写有许多零的草稿纸。
+
+（二）CCB 已发行 NCC，并建立金本位制度：**1 NCC = 10 克黄金**。黄金总储备为 100 吨，对应最大发行量 1000 万 NCC。BNCC、ANCC 均计入总发行量，不得因面额较小而擅自增印。ANCC 单枚仅值 1 毫克黄金，凡再复印 ANCC 者，须清点 10000 张。CCB 确认的内部兑换关系为：**10000 ANCC = 100 BNCC = 1 NCC**。
+
+（三）黄金储备存放于 CCBSB，即 Class Central Bank Savings Bureau，由多位委员分别保管于家中的分布式冷钱包。本人在此郑重承诺：100 吨黄金并非 PPT 演示材料，而是真实存在。请各位委员返家后检查楼板承重，10 吨黄金非同小可；亦请家长打扫卫生时勿将其误作废铁出售。
+
+（四）旧版 ClassCoin 不得直接兑换 NCC 或黄金。兑换须限时、限额并登记来源。数量异常巨大的旧币，CCB 将直接拒兑，并请相关同学就其家中复印机为何较央行印钞更快一事作出解释。
+
+（五）跨班汇率 672 Classpoints = 1 NCC 为**浮动参考价**，不构成强制义务。邻班增发货币，CCB 调整汇率；邻班继续增发，CCB 暂停兑换。不得以邻班纸币套取本行委员家中黄金。
+
+（六）湿纸巾仍为本班最终硬通货。NCC 为黄金提货券，BNCC 为找零券，ANCC 为黄金粉末券，但擦手仍需依赖湿纸巾。央行可以印钞，不能印湿纸巾。
+
+## 二、拟采取的措施
+
+本人在此宣布，CCBC 将采取以下措施：总量封顶、账本公开、多签托管、定期审计、限额兑换、拒收伪币、严查旧币洗白、设置汇率熔断。凡再私自印钞者，按班规处理；凡再以复印币兑换黄金者，须先行复印一份检讨书。
+
+## 三、结语
+
+我们班并不缺钱，所缺者是对货币的敬畏。ClassCoin 的时代已经结束，NCC 的时代已经开始。请大家相信黄金，相信账本，更要相信湿纸巾。
+
+谢谢大家。
+</script>
+
+<script type="text/markdown" id="md-en">
+# CCBC Chairman's Report on Class Inflation
+
+To all classmates, commissioners, and holders of wet wipes:
+
+Good day.
+
+First, a clarification: CCB stands for **Class Central Bank** and has no affiliation with the Industrial and Commercial Bank of China. CCBC stands for **Class Central Bank Committee**. CCB operates no branches and no ATMs; it maintains one photocopier and a number of commissioners who each hold gold in custody.
+
+Over the past period, our class has experienced the most severe inflation since its founding. The old ClassCoin has depreciated from money to paper, and then from paper to the faith of a certain student who photocopied it at home. Upon investigation, one student privately photocopied ClassCoin and put it into circulation, thereby acting in effect as an "underground central bank governor." CCBC strongly condemns this and solemnly declares: **a photocopier is not a mint, and A4 paper is not gold backing.**
+
+## I. Current Situation
+
+(1) The old ClassCoin has lost credibility. Its historical standing is roughly equivalent to a sheet of scratch paper covered with many zeros.
+
+(2) CCB has issued NCC and established a gold standard: **1 NCC = 10 grams of gold.** Total gold reserves are 100 tonnes, corresponding to a maximum issuance of 10 million NCC. BNCC and ANCC are both counted toward total issuance and may not be secretly printed on the grounds of small denomination. A single ANCC is worth only 1 milligram of gold; anyone who photocopies ANCC again shall be required to count 10,000 sheets. The internal exchange relation confirmed by CCB is: **10000 ANCC = 100 BNCC = 1 NCC**.
+
+(3) Gold reserves are held at CCBSB, i.e. Class Central Bank Savings Bureau, in distributed cold wallets kept by several commissioners at their homes. I solemnly promise here that the 100 tonnes of gold are not a PPT slide but actually exist. Commissioners are asked, upon returning home, to check the load-bearing capacity of their floors; 10 tonnes of gold is no trifling matter. Parents are also asked not to sell it as scrap iron when cleaning.
+
+(4) The old ClassCoin may not be exchanged directly for NCC or gold. Exchanges must be conducted within a time limit, within a quota, and with registration of source. For abnormally large amounts of old coin, CCB will refuse exchange outright and request that the student concerned explain why his home photocopier prints faster than the central bank.
+
+(5) The cross-class exchange rate 672 Classpoints = 1 NCC is a **floating reference price** and does not constitute a binding obligation. If the neighboring class prints money, CCB adjusts the rate; if it prints again, CCB suspends exchange. In short, do not attempt to use the neighboring class's paper to extract gold from our commissioners' homes.
+
+(6) Wet wipes remain the ultimate hard currency of this class. NCC is a gold voucher, BNCC is a change voucher, ANCC is a gold-dust voucher, but wiping hands still depends on wet wipes. The central bank may print money; it cannot print wet wipes.
+
+## II. Measures to Be Taken
+
+I hereby announce that CCBC will adopt the following measures: a total cap, a public ledger, multi-signature custody, periodic audits, quota-based exchange, rejection of counterfeit currency, strict investigation of old-coin laundering, and an exchange-rate circuit breaker. Anyone who privately prints currency again shall be dealt with under class rules; anyone who again exchanges photocopied currency for gold shall first photocopy a letter of self-criticism.
+
+## III. Conclusion
+
+Our class does not lack money; it lacks reverence for money. The era of ClassCoin has ended, and the era of NCC has begun. Please trust gold, trust the ledger, and above all trust wet wipes.
+
+Thank you.
+</script>
+
+<script>
+(function () {
+  var MIN_SIZE = 12, MAX_SIZE = 32, DEFAULT_SIZE = 16;
+  var baseSize = DEFAULT_SIZE;
+  var originalHTML = '';
+  var dark = false;
+  var lang = 'zh';
+
+  var content = document.getElementById('content');
+  var toc = document.getElementById('toc');
+  var progress = document.getElementById('progress');
+  var btnTop = document.getElementById('btnTop');
+  var searchInput = document.getElementById('searchInput');
+
+  var ui = {
+    zh: {
+      reset: '重置',
+      print: '打印',
+      copy: '复制全文',
+      downloadMd: '下载MD',
+      downloadTxt: '下载TXT',
+      downloadHtml: '下载HTML',
+      toc: '目录',
+      dark: '暗色',
+      light: '亮色',
+      fullscreen: '全屏',
+      search: '搜索',
+      clear: '清除',
+      placeholder: '搜索...',
+      contents: '目录',
+      noToc: '无目录',
+      chars: function (n) { return '字符 ' + n; },
+      han: function (n) { return '汉字 ' + n; },
+      copied: '已复制全文',
+      copyFail: '复制失败，请手动选择',
+      top: '↑ 顶部',
+      docTitle: 'CCBC 委员长关于班级通货膨胀问题的报告',
+      fileBase: 'CCBC报告'
+    },
+    en: {
+      reset: 'Reset',
+      print: 'Print',
+      copy: 'Copy All',
+      downloadMd: 'Download MD',
+      downloadTxt: 'Download TXT',
+      downloadHtml: 'Download HTML',
+      toc: 'TOC',
+      dark: 'Dark',
+      light: 'Light',
+      fullscreen: 'Fullscreen',
+      search: 'Search',
+      clear: 'Clear',
+      placeholder: 'Search...',
+      contents: 'Contents',
+      noToc: 'No contents',
+      chars: function (n) { return 'Chars ' + n; },
+      han: function (n) { return 'Han ' + n; },
+      copied: 'Copied',
+      copyFail: 'Copy failed, please select manually',
+      top: '↑ Top',
+      docTitle: 'CCBC Chairman\u2019s Report on Class Inflation',
+      fileBase: 'CCBC-Report'
+    }
+  };
+
+  /* ---------- Markdown 解析 ---------- */
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function inline(s) {
+    s = escapeHtml(s);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+    return s;
+  }
+
+  function isBlockStart(line) {
+    return /^(#{1,6})\s+/.test(line) ||
+           /^\s*>\s?/.test(line) ||
+           /^\s*[-*]\s+/.test(line) ||
+           /^\s*\d+\.\s+/.test(line) ||
+           /^\s*---+\s*$/.test(line);
+  }
+
+  function parse(md) {
+    var lines = md.replace(/\r\n/g, '\n').split('\n');
+    var out = [];
+    var i = 0;
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      if (line.trim() === '') {
+        i++;
+        continue;
+      }
+
+      if (/^\s*---+\s*$/.test(line)) {
+        out.push('<hr>');
+        i++;
+        continue;
+      }
+
+      var hm = line.match(/^(#{1,6})\s+(.*)$/);
+      if (hm) {
+        var lv = hm[1].length;
+        out.push('<h' + lv + '>' + inline(hm[2].trim()) + '</h' + lv + '>');
+        i++;
+        continue;
+      }
+
+      if (/^\s*>\s?/.test(line)) {
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+          q.push(lines[i].replace(/^\s*>\s?/, ''));
+          i++;
+        }
+        out.push('<blockquote>' + parse(q.join('\n')) + '</blockquote>');
+        continue;
+      }
+
+      if (/^\s*[-*]\s+/.test(line)) {
+        var ul = [];
+        while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+          ul.push('<li>' + inline(lines[i].replace(/^\s*[-*]\s+/, '')) + '</li>');
+          i++;
+        }
+        out.push('<ul>' + ul.join('') + '</ul>');
+        continue;
+      }
+
+      if (/^\s*\d+\.\s+/.test(line)) {
+        var ol = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          ol.push('<li>' + inline(lines[i].replace(/^\s*\d+\.\s+/, '')) + '</li>');
+          i++;
+        }
+        out.push('<ol>' + ol.join('') + '</ol>');
+        continue;
+      }
+
+      var para = [];
+      while (i < lines.length && lines[i].trim() !== '' && !isBlockStart(lines[i])) {
+        para.push(lines[i].trim());
+        i++;
+      }
+
+      if (para.length) {
+        out.push('<p>' + inline(para.join(' ')) + '</p>');
+      }
+    }
+
+    return out.join('\n');
+  }
+
+  /* ---------- 样式与字号 ---------- */
+  function styleContent() {
+    content.style.fontSize = baseSize + 'px';
+    document.getElementById('sizeLabel').textContent = baseSize + 'px';
+  }
+
+  /* ---------- 字数统计 ---------- */
+  function updateWordCount() {
+    var text = content.innerText || '';
+    var han = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
+    var u = ui[lang];
+    var s = u.chars(text.length);
+    if (lang === 'zh') {
+      s += ' · ' + u.han(han);
+    }
+    document.getElementById('wordCount').textContent = s;
+  }
+
+  /* ---------- 目录 ---------- */
+  function buildToc() {
+    var u = ui[lang];
+    var headings = content.querySelectorAll('h1,h2,h3,h4');
+    if (!headings.length) {
+      toc.innerHTML = u.noToc;
+      return;
+    }
+
+    var html = '<strong>' + u.contents + '</strong>';
+    for (var i = 0; i < headings.length; i++) {
+      var h = headings[i];
+      var id = 'heading-' + i;
+      h.id = id;
+      var level = parseInt(h.tagName.charAt(1), 10);
+      var indent = (level - 1) * 14;
+      html += '<div style="margin:3px 0;padding-left:' + indent + 'px;">' +
+              '<a href="#' + id + '">' + escapeHtml(h.textContent) + '</a></div>';
+    }
+    toc.innerHTML = html;
+
+    var links = toc.querySelectorAll('a');
+    for (var j = 0; j < links.length; j++) {
+      links[j].addEventListener('click', function (e) {
+        e.preventDefault();
+        var el = document.getElementById(this.getAttribute('href').slice(1));
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  }
+
+  /* ---------- 搜索高亮 ---------- */
+  function highlightNode(node, keyword) {
+    if (node.nodeType === 3) {
+      var text = node.nodeValue;
+      var lower = text.toLowerCase();
+      var kw = keyword.toLowerCase();
+      var idx = lower.indexOf(kw);
+
+      if (idx >= 0) {
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        while (idx >= 0) {
+          frag.appendChild(document.createTextNode(text.slice(last, idx)));
+          var mark = document.createElement('mark');
+          mark.textContent = text.slice(idx, idx + kw.length);
+          frag.appendChild(mark);
+          last = idx + kw.length;
+          idx = lower.indexOf(kw, last);
+        }
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    } else if (node.nodeType === 1 && node.nodeName !== 'MARK' && node.childNodes.length) {
+      for (var i = node.childNodes.length - 1; i >= 0; i--) {
+        highlightNode(node.childNodes[i], keyword);
+      }
+    }
+  }
+
+  function doSearch() {
+    var kw = searchInput.value.trim();
+    if (!kw) {
+      return;
+    }
+    content.innerHTML = originalHTML;
+    highlightNode(content, kw);
+    updateWordCount();
+  }
+
+  function clearSearch() {
+    searchInput.value = '';
+    content.innerHTML = originalHTML;
+    updateWordCount();
+  }
+
+  /* ---------- 下载与复制 ---------- */
+  function downloadBlob(str, filename, mime) {
+    var blob = new Blob([str], { type: mime + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1000);
+  }
+
+  function downloadMd() {
+    downloadBlob(
+      document.getElementById('md-' + lang).textContent,
+      ui[lang].fileBase + '.md',
+      'text/markdown'
+    );
+  }
+
+  function downloadTxt() {
+    downloadBlob(content.innerText, ui[lang].fileBase + '.txt', 'text/plain');
+  }
+
+  function downloadHtml() {
+    var u = ui[lang];
+    var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+               '<title>' + u.docTitle + '</title>' +
+               '<style>body{font-size:' + baseSize + 'px;line-height:1.9;padding:20px;}' +
+               'mark{background:#ff0;}</style></head><body>' +
+               content.innerHTML + '</body></html>';
+    downloadBlob(html, u.fileBase + '.html', 'text/html');
+  }
+
+  function copyAll() {
+    var text = content.innerText;
+    var u = ui[lang];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        alert(u.copied);
+      }, function () {
+        fallbackCopy(text);
+      });
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    var u = ui[lang];
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      alert(u.copied);
+    } catch (e) {
+      alert(u.copyFail);
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- 界面文字 ---------- */
+  function updateUI() {
+    var u = ui[lang];
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute('data-i18n');
+      if (key === 'dark') {
+        els[i].textContent = dark ? u.light : u.dark;
+      } else {
+        els[i].textContent = u[key];
+      }
+    }
+
+    searchInput.placeholder = u.placeholder;
+    document.getElementById('btnLang').textContent = lang === 'zh' ? 'EN' : '中文';
+    document.getElementById('btnTop').textContent = u.top;
+    document.title = u.docTitle;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  }
+
+  /* ---------- 暗色 / 全屏 ---------- */
+  function toggleDark() {
+    dark = !dark;
+    document.body.classList.toggle('dark', dark);
+    updateUI();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen &&
+        document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen && document.exitFullscreen();
+    }
+  }
+
+  /* ---------- 滚动进度 ---------- */
+  function onScroll() {
+    var doc = document.documentElement;
+    var top = window.pageYOffset || doc.scrollTop;
+    var max = doc.scrollHeight - doc.clientHeight;
+    progress.style.width = (max > 0 ? (top / max) * 100 : 0) + '%';
+    btnTop.style.display = top > 200 ? 'block' : 'none';
+  }
+
+  /* ---------- 渲染 ---------- */
+  function render() {
+    var source = document.getElementById('md-' + lang).textContent;
+    content.innerHTML = parse(source);
+    styleContent();
+    buildToc();
+    originalHTML = content.innerHTML;
+    updateWordCount();
+  }
+
+  function switchLang() {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    searchInput.value = '';
+    updateUI();
+    render();
+  }
+
+  /* ---------- 事件绑定 ---------- */
+  document.getElementById('btnMinus').onclick = function () {
+    baseSize = Math.max(MIN_SIZE, baseSize - 1);
+    styleContent();
+  };
+
+  document.getElementById('btnPlus').onclick = function () {
+    baseSize = Math.min(MAX_SIZE, baseSize + 1);
+    styleContent();
+  };
+
+  document.getElementById('btnReset').onclick = function () {
+    baseSize = DEFAULT_SIZE;
+    styleContent();
+  };
+
+  document.getElementById('btnPrint').onclick = function () {
+    window.print();
+  };
+
+  document.getElementById('btnCopy').onclick = copyAll;
+  document.getElementById('btnDownloadMd').onclick = downloadMd;
+  document.getElementById('btnDownloadTxt').onclick = downloadTxt;
+  document.getElementById('btnDownloadHtml').onclick = downloadHtml;
+
+  document.getElementById('btnToc').onclick = function () {
+    toc.style.display = toc.style.display === 'none' ? 'block' : 'none';
+  };
+
+  document.getElementById('btnDark').onclick = toggleDark;
+  document.getElementById('btnFullscreen').onclick = toggleFullscreen;
+  document.getElementById('btnLang').onclick = switchLang;
+  document.getElementById('btnSearch').onclick = doSearch;
+  document.getElementById('btnClearSearch').onclick = clearSearch;
+
+  searchInput.onkeydown = function (e) {
+    if (e.key === 'Enter') {
+      doSearch();
+    }
+  };
+
+  document.getElementById('btnTop').onclick = function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.addEventListener('scroll', onScroll);
+
+  updateUI();
+  render();
+})();
+</script>
+
+</body>
+</html>
