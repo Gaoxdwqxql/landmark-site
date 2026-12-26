@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, follow">
+    <title>404 · 镜像站没有此页面 | Gaoxdwqxql</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://gaoxdwqxql.dpdns.org/">
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --card: #ffffff;
+            --border: #e5eaf2;
+            --text: #16213a;
+            --text-muted: #6b7891;
+            --text-faint: #9aa7bd;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-bg: #eff6ff;
+            --danger: #ef4444;
+            --success: #10b981;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.05);
+            --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.1);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card: #1e293b;
+                --border: #334155;
+                --text: #f8fafc;
+                --text-muted: #94a3b8;
+                --text-faint: #64748b;
+                --primary: #60a5fa;
+                --primary-hover: #3b82f6;
+                --primary-bg: rgba(59,130,246,0.15);
+                --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.3);
+                --shadow-hover: 0 15px 35px -10px rgba(0,0,0,0.5);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            padding: 32px 16px;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            margin: auto;
+            max-width: 720px;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            animation: slideUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 顶栏 */
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px 0;
+            flex-wrap: wrap;
+        }
+        .topbar-left,
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 0.74rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+        .badge svg { width: 13px; height: 13px; fill: currentColor; display: block; }
+
+        .host-chip {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn-control {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 550;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: all 0.2s;
+            outline: none;
+            white-space: nowrap;
+            line-height: 1.2;
+            font-family: inherit;
+        }
+        .btn-control:hover { background: var(--border); transform: translateY(-1px); }
+        .btn-control:active { transform: scale(0.96); }
+        .btn-control svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; display: block; }
+
+        /* 主内容 */
+        .main {
+            padding: 8px 28px 30px;
+            text-align: center;
+        }
+
+        /* 简洁文档 + 问号图标 */
+        .art {
+            width: 176px;
+            max-width: 60vw;
+            height: auto;
+            display: block;
+            margin: 2px auto 2px;
+        }
+        .art .doc {
+            fill: var(--card);
+            stroke: var(--border);
+            stroke-width: 2.2;
+        }
+        .art .line {
+            stroke: var(--border);
+            stroke-width: 4.5;
+            stroke-linecap: round;
+        }
+        .art .q-circle {
+            fill: var(--primary-bg);
+            stroke: var(--primary);
+            stroke-width: 2.6;
+        }
+        .art .q-mark {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .art .q-dot {
+            fill: var(--primary);
+        }
+
+        .code {
+            font-size: clamp(72px, 14vw, 112px);
+            font-weight: 820;
+            line-height: 1;
+            letter-spacing: -0.045em;
+            background: linear-gradient(180deg, var(--primary), var(--primary-hover));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            user-select: none;
+            margin: 0 0 4px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 780;
+            letter-spacing: -0.3px;
+            margin-bottom: 8px;
+        }
+
+        .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* 当前地址 & 主站目标 */
+        .path-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            margin: 20px auto 12px;
+            max-width: 540px;
+            min-width: 0;
+        }
+        .path-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .path-label {
+            font-size: 0.72rem;
+            color: var(--text-faint);
+            font-weight: 500;
+        }
+        .path-value {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.82rem;
+            font-weight: 650;
+            color: var(--text);
+            word-break: break-all;
+            line-height: 1.45;
+        }
+        .copy-btn {
+            flex-shrink: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.73rem;
+            font-weight: 650;
+            padding: 6px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .copy-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .copy-btn:active { transform: scale(0.94); }
+
+        .target-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 0 auto 18px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .target-row .target-label { color: var(--text-faint); }
+        .target-row .target-url {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--primary);
+            word-break: break-all;
+        }
+
+        /* 操作按钮 */
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 650;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            line-height: 1.2;
+            font-family: inherit;
+        }
+        .btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .btn:active { transform: scale(0.97); }
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .btn.primary:hover { background: var(--primary-hover); }
+        .btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; display: block; }
+
+        .note {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+            line-height: 1.6;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .note code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
+            color: var(--text-muted);
+        }
+
+        /* 页脚 */
+        .footer {
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .footer p {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .heart { width: 1em; height: 1em; vertical-align: -0.15em; flex-shrink: 0; }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translate(-50%, 18px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 11px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 99;
+            max-width: 90vw;
+            word-break: break-all;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .toast.success { background: var(--success); color: #fff; }
+        .toast.error { background: var(--danger); color: #fff; }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body { padding: 14px 10px; }
+            .container { border-radius: var(--radius-md); }
+            .topbar { padding: 14px 14px 0; }
+            .main { padding: 6px 16px 24px; }
+            h1 { font-size: 1.32rem; }
+            .desc { font-size: 0.86rem; }
+            .path-box { padding: 10px 12px; margin: 16px auto 10px; }
+            .path-value { font-size: 0.77rem; }
+            .actions { gap: 8px; }
+            .btn { padding: 9px 13px; font-size: 0.82rem; }
+        }
+
+        @media (max-width: 430px) {
+            .topbar { flex-direction: column; align-items: flex-start; }
+            .topbar-right { width: 100%; }
+            .actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .copy-btn { padding: 6px 9px; font-size: 0.7rem; }
+            .code { font-size: clamp(64px, 23vw, 92px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="badge">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="currentColor"/></svg>
+                    <span data-zh="镜像站 404" data-en="Mirror 404">镜像站 404</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="host-chip" id="currentHost">当前域名</div>
+                <button class="btn-control" id="themeToggle" title="切换主题">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-3.03 0-5.5-2.47-5.5-5.5 0-1.82.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3zm0 16c-3.86 0-7-3.14-7-7 0-.13.01-.25.01-.38 1.19 1.49 3.01 2.38 5.03 2.38 3.58 0 6.5-2.92 6.5-6.5 0-.13-.01-.25-.01-.38 1.19 1.49 3.01 2.38 5.03 2.38.13 0 .25-.01.38-.01-.13 3.86-3.14 7-7 7z" fill="currentColor"/></svg>
+                    <span id="themeText">切换主题</span>
+                </button>
+                <button class="btn-control" id="langToggle" title="切换语言">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="currentColor"/></svg>
+                    <span id="langText">English</span>
+                </button>
+            </div>
+        </div>
+
+        <main class="main">
+            <svg class="art" viewBox="0 0 180 130" aria-hidden="true">
+                <rect class="doc" x="40" y="14" width="88" height="100" rx="12"/>
+                <path class="line" d="M58 40h48"/>
+                <path class="line" d="M58 56h34"/>
+                <path class="line" d="M58 72h24"/>
+                <circle class="q-circle" cx="116" cy="94" r="21"/>
+                <path class="q-mark" d="M108 86.5a8 8 0 1 1 16 0c0 5-8 6.5-8 12"/>
+                <circle class="q-dot" cx="116" cy="107" r="2.8"/>
+            </svg>
+
+            <div class="code" aria-hidden="true">404</div>
+            <h1 id="title" data-zh="这个镜像站没有此页面" data-en="Page not found on this mirror">这个镜像站没有此页面</h1>
+            <p class="desc" id="desc" data-zh="你请求的地址在当前镜像站不存在。可以尝试前往主站对应路径，或直接回到主站首页。" data-en="The requested address does not exist on this mirror. Try the same path on the main site, or go back to the homepage.">你请求的地址在当前镜像站不存在。可以尝试前往主站对应路径，或直接回到主站首页。</p>
+
+            <div class="path-box">
+                <div class="path-info">
+                    <span class="path-label" data-zh="当前请求路径" data-en="Requested path">当前请求路径</span>
+                    <code class="path-value" id="lostPath">/</code>
+                </div>
+                <button class="copy-btn" type="button" id="copyLostPath" data-zh="复制" data-en="Copy">复制</button>
+            </div>
+
+            <div class="target-row">
+                <span class="target-label" data-zh="主站对应地址" data-en="Main site target">主站对应地址</span>
+                <span class="target-url" id="mainTargetText">https://gaoxdwqxql.dpdns.org/</span>
+            </div>
+
+            <div class="actions">
+                <a class="btn primary" id="goTargetBtn" href="https://gaoxdwqxql.dpdns.org/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+                    <span data-zh="前往主站对应路径" data-en="Open same path on main site">前往主站对应路径</span>
+                </a>
+                <a class="btn" id="goMainBtn" href="https://gaoxdwqxql.dpdns.org/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="currentColor"/></svg>
+                    <span data-zh="返回主站首页" data-en="Main site home">返回主站首页</span>
+                </a>
+                <button class="btn" type="button" id="backBtn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+                    <span data-zh="返回上一页" data-en="Go back">返回上一页</span>
+                </button>
+            </div>
+
+            <p class="note" id="note">
+                此页面不会自动跳转，方便你确认路径。镜像站仅用于备用访问，完整主页与常用入口请以主站为准。
+            </p>
+        </main>
+
+        <div class="footer">
+            <p>
+                <span data-zh="Gaoxdwqxql · 镜像站 404" data-en="Gaoxdwqxql · Mirror 404">Gaoxdwqxql · 镜像站 404</span>
+                <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ef4444"/>
+                </svg>
+            </p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== 配置 ====================
+        const MAIN_URL = 'https://gaoxdwqxql.dpdns.org/';
+        const MAIN_HOST = 'gaoxdwqxql.dpdns.org';
+        const CDN_HOST = 'plainpad-files.pages.dev';
+
+        const $ = s => document.querySelector(s);
+
+        function showToast(msg, type = 'info') {
+            const el = $('#toast');
+            el.textContent = msg;
+            el.className = `toast show ${type}`;
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        // ==================== 语言 ====================
+        let isEnglish = localStorage.getItem('lang') === 'en';
+
+        const THEME_TEXT = {
+            auto: { zh: '跟随系统', en: 'System' },
+            light: { zh: '浅色模式', en: 'Light' },
+            dark: { zh: '深色模式', en: 'Dark' }
+        };
+        const themes = ['auto', 'light', 'dark'];
+        let currentThemeIndex = 0;
+
+        function applyTheme(theme) {
+            const root = document.documentElement;
+            if (theme === 'auto') {
+                ['--bg','--card','--border','--text','--text-muted','--text-faint',
+                 '--primary','--primary-hover','--primary-bg','--shadow-card','--shadow-hover']
+                    .forEach(p => root.style.removeProperty(p));
+            } else if (theme === 'light') {
+                root.style.setProperty('--bg', '#f6f8fc');
+                root.style.setProperty('--card', '#ffffff');
+                root.style.setProperty('--border', '#e5eaf2');
+                root.style.setProperty('--text', '#16213a');
+                root.style.setProperty('--text-muted', '#6b7891');
+                root.style.setProperty('--text-faint', '#9aa7bd');
+                root.style.setProperty('--primary', '#3b82f6');
+                root.style.setProperty('--primary-hover', '#2563eb');
+                root.style.setProperty('--primary-bg', '#eff6ff');
+                root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.05)');
+                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.1)');
+            } else if (theme === 'dark') {
+                root.style.setProperty('--bg', '#0f172a');
+                root.style.setProperty('--card', '#1e293b');
+                root.style.setProperty('--border', '#334155');
+                root.style.setProperty('--text', '#f8fafc');
+                root.style.setProperty('--text-muted', '#94a3b8');
+                root.style.setProperty('--text-faint', '#64748b');
+                root.style.setProperty('--primary', '#60a5fa');
+                root.style.setProperty('--primary-hover', '#3b82f6');
+                root.style.setProperty('--primary-bg', 'rgba(59,130,246,0.15)');
+                root.style.setProperty('--shadow-card', '0 10px 30px -10px rgba(0,0,0,0.3)');
+                root.style.setProperty('--shadow-hover', '0 15px 35px -10px rgba(0,0,0,0.5)');
+            }
+            $('#themeText').textContent = THEME_TEXT[theme][isEnglish ? 'en' : 'zh'];
+            localStorage.setItem('theme', theme);
+        }
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-zh][data-en]').forEach(el => {
+                el.textContent = isEnglish ? el.dataset.en : el.dataset.zh;
+            });
+            $('#langText').textContent = isEnglish ? '中文' : 'English';
+            document.documentElement.lang = isEnglish ? 'en' : 'zh-CN';
+            applyTheme(themes[currentThemeIndex]);
+            renderDynamic();
+        }
+
+        // ==================== 环境与路径 ====================
+        const host = location.hostname;
+        const isMain = host === MAIN_HOST;
+        const isCdn = host === CDN_HOST;
+
+        const currentPath = (location.pathname + location.search + location.hash) || '/';
+        const targetUrl = MAIN_URL.replace(/\/$/, '') + (currentPath === '/' ? '/' : currentPath);
+
+        $('#currentHost').textContent = host || '本地预览';
+        $('#lostPath').textContent = currentPath;
+        $('#mainTargetText').textContent = targetUrl;
+        $('#goTargetBtn').href = targetUrl;
+        $('#goMainBtn').href = MAIN_URL;
+
+        function renderDynamic() {
+            const title = $('#title');
+            const desc = $('#desc');
+            const note = $('#note');
+
+            if (isMain) {
+                title.textContent = isEnglish ? 'This is the main site' : '当前已是正式主站';
+                desc.textContent = isEnglish
+                    ? 'The mirror 404 template should not be deployed to the main site. Please use the full main-site 404 page.'
+                    : '镜像站 404 模板不应部署到主站。请使用主站自己的完整 404 页面。';
+                note.textContent = isEnglish
+                    ? 'This page is intended for mirror domains only.'
+                    : '此页面仅用于镜像站，不建议放在主站。';
+            } else if (isCdn) {
+                title.textContent = isEnglish ? 'File CDN does not host pages' : '文件 CDN 不提供页面';
+                desc.textContent = isEnglish
+                    ? 'plainpad-files.pages.dev is used for file delivery, not personal homepage pages.'
+                    : 'plainpad-files.pages.dev 用于文件分发，不承载个人主页页面。';
+                note.textContent = isEnglish
+                    ? 'Use the main site for homepage content.'
+                    : '主页内容请前往主站访问。';
+            } else {
+                title.textContent = isEnglish ? 'Page not found on this mirror' : '这个镜像站没有此页面';
+                desc.textContent = isEnglish
+                    ? 'The requested address does not exist on this mirror. Try the same path on the main site, or go back to the homepage.'
+                    : '你请求的地址在当前镜像站不存在。可以尝试前往主站对应路径，或直接回到主站首页。';
+                note.textContent = isEnglish
+                    ? 'This page does not auto-redirect, so you can verify the path first. Mirror sites are for backup access; use the main site for the full homepage.'
+                    : '此页面不会自动跳转，方便你确认路径。镜像站仅用于备用访问，完整主页与常用入口请以主站为准。';
+            }
+        }
+
+        // ==================== 事件 ====================
+        $('#themeToggle').addEventListener('click', () => {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            applyTheme(themes[currentThemeIndex]);
+        });
+
+        $('#langToggle').addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            localStorage.setItem('lang', isEnglish ? 'en' : 'zh');
+            updateLanguage();
+        });
+
+        async function copyText(text, successMsg, failMsg) {
+            let ok = false;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    ok = true;
+                }
+            } catch (e) { /* 降级 */ }
+
+            if (!ok) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    ok = true;
+                } catch (e) { ok = false; }
+            }
+
+            if (ok) showToast(successMsg, 'success');
+            else showToast(failMsg, 'error');
+        }
+
+        $('#copyLostPath').addEventListener('click', () => {
+            copyText(currentPath, isEnglish ? 'Path copied' : '已复制当前路径', isEnglish ? 'Copy failed' : '复制失败');
+        });
+
+        $('#backBtn').addEventListener('click', () => {
+            if (history.length > 1) history.back();
+            else location.href = MAIN_URL;
+        });
+
+        // ==================== 初始化 ====================
+        const savedTheme = localStorage.getItem('theme') || 'auto';
+        currentThemeIndex = themes.indexOf(savedTheme);
+        if (currentThemeIndex === -1) currentThemeIndex = 0;
+
+        updateLanguage();
+        applyTheme(themes[currentThemeIndex]);
+    </script>
+</body>
+</html>
