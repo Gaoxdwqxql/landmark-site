@@ -215,6 +215,7 @@
 <div id="progress"></div>
 
 <div id="toolbar">
+  <button id="btnHome" data-i18n="home">返回主页</button>
   <button id="btnMinus">A−</button>
   <span id="sizeLabel">16px</span>
   <button id="btnPlus">A+</button>
@@ -328,6 +329,7 @@ Thank you.
 
   var ui = {
     zh: {
+      home: '返回主页',
       reset: '重置',
       print: '打印',
       copy: '复制全文',
@@ -352,6 +354,7 @@ Thank you.
       fileBase: 'CCBC报告'
     },
     en: {
+      home: 'Home',
       reset: 'Reset',
       print: 'Print',
       copy: 'Copy All',
@@ -481,7 +484,7 @@ Thank you.
     var u = ui[lang];
     var s = u.chars(text.length);
     if (lang === 'zh') {
-      s += ' · ' + u.han(han);
+      s += '，' + u.han(han);
     }
     document.getElementById('wordCount').textContent = s;
   }
@@ -652,7 +655,7 @@ Thank you.
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   }
 
-  /* ---------- 暗色 / 全屏 ---------- */
+  /* ---------- 暗色与全屏 ---------- */
   function toggleDark() {
     dark = !dark;
     document.body.classList.toggle('dark', dark);
@@ -695,6 +698,10 @@ Thank you.
   }
 
   /* ---------- 事件绑定 ---------- */
+  document.getElementById('btnHome').onclick = function () {
+    window.location.href = '../../';
+  };
+
   document.getElementById('btnMinus').onclick = function () {
     baseSize = Math.max(MIN_SIZE, baseSize - 1);
     styleContent();
