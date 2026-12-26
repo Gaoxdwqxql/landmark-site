@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, follow">
+    <title>正在前往主站 | Gaoxdwqxql</title>
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://gaoxdwqxql.dpdns.org/">
+    <meta property="og:url" content="https://gaoxdwqxql.dpdns.org/">
+    <style>
+        :root {
+            --bg: #f6f8fc;
+            --card: #ffffff;
+            --border: #e5eaf2;
+            --text: #16213a;
+            --text-muted: #6b7891;
+            --text-faint: #9aa7bd;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-bg: #eff6ff;
+            --success: #10b981;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0f172a;
+                --card: #1e293b;
+                --border: #334155;
+                --text: #f8fafc;
+                --text-muted: #94a3b8;
+                --text-faint: #64748b;
+                --primary: #60a5fa;
+                --primary-hover: #3b82f6;
+                --primary-bg: rgba(59,130,246,0.15);
+                --shadow-card: 0 10px 30px -10px rgba(0,0,0,0.3);
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            padding: 32px 16px;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            margin: auto;
+            max-width: 660px;
+            width: 100%;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 0.74rem;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+        .badge svg { width: 13px; height: 13px; fill: currentColor; display: block; }
+
+        .host-chip {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .main {
+            padding: 10px 26px 28px;
+            text-align: center;
+        }
+
+        .art {
+            width: 180px;
+            max-width: 62vw;
+            height: auto;
+            display: block;
+            margin: 4px auto 4px;
+        }
+        .art .orbit {
+            fill: none;
+            stroke: var(--border);
+            stroke-width: 2;
+            stroke-dasharray: 4 8;
+        }
+        .art .node {
+            fill: var(--primary);
+            opacity: 0.45;
+        }
+        .art .arrow {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: nudge 1.7s ease-in-out infinite;
+        }
+        .art .arrow-head {
+            fill: var(--primary);
+            animation: nudge 1.7s ease-in-out infinite;
+        }
+        @keyframes nudge {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(4px); }
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 780;
+            letter-spacing: -0.3px;
+            margin: 4px 0 6px;
+        }
+        .desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin: 16px auto 18px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--success);
+            flex-shrink: 0;
+            animation: pulse 1.6s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.45); }
+            70% { box-shadow: 0 0 0 7px rgba(16,185,129,0); }
+            100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+        }
+
+        .target-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            margin: 0 auto 18px;
+            max-width: 520px;
+            min-width: 0;
+        }
+        .target-info {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .target-label {
+            font-size: 0.72rem;
+            color: var(--text-faint);
+            font-weight: 500;
+        }
+        .target-url {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.84rem;
+            font-weight: 650;
+            color: var(--text);
+            word-break: break-all;
+        }
+        .copy-btn {
+            flex-shrink: 0;
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.74rem;
+            font-weight: 650;
+            padding: 6px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s;
+            outline: none;
+            white-space: nowrap;
+            font-family: inherit;
+        }
+        .copy-btn:hover { color: var(--primary); border-color: var(--primary); }
+        .copy-btn:active { transform: scale(0.94); }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 650;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            white-space: nowrap;
+            line-height: 1.2;
+        }
+        .btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .btn:active { transform: scale(0.97); }
+        .btn.primary {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+        .btn.primary:hover { background: var(--primary-hover); }
+        .btn svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; display: block; }
+
+        .note {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+            line-height: 1.6;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .note code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
+            color: var(--text-muted);
+        }
+
+        .footer {
+            padding: 14px 18px;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .footer p {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .heart { width: 1em; height: 1em; vertical-align: -0.15em; flex-shrink: 0; }
+
+        .toast {
+            position: fixed;
+            bottom: 26px;
+            left: 50%;
+            transform: translate(-50%, 18px);
+            background: var(--text);
+            color: var(--bg);
+            padding: 11px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px -5px rgba(0,0,0,0.3);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 99;
+            max-width: 90vw;
+            word-break: break-all;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .toast.success { background: var(--success); color: #fff; }
+        .toast.error { background: #ef4444; color: #fff; }
+
+        @media (max-width: 640px) {
+            body { padding: 14px 10px; }
+            .container { border-radius: var(--radius-md); }
+            .topbar { padding: 14px 14px 0; }
+            .main { padding: 6px 16px 22px; }
+            h1 { font-size: 1.3rem; }
+            .desc { font-size: 0.86rem; }
+            .target-box { padding: 10px 12px; }
+            .target-url { font-size: 0.78rem; }
+            .actions { gap: 8px; }
+            .btn { padding: 9px 13px; font-size: 0.82rem; }
+        }
+
+        @media (max-width: 420px) {
+            .actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .copy-btn { padding: 6px 9px; font-size: 0.7rem; }
+            .status { font-size: 0.78rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="topbar">
+            <div class="badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" fill="currentColor"/></svg>
+                <span>镜像站入口</span>
+            </div>
+            <div class="host-chip" id="currentHost" title="当前域名">当前域名</div>
+        </div>
+
+        <main class="main">
+            <svg class="art" viewBox="0 0 220 120" aria-hidden="true">
+                <ellipse class="orbit" cx="110" cy="60" rx="92" ry="46"/>
+                <circle class="node" cx="26" cy="48" r="4"/>
+                <circle class="node" cx="194" cy="72" r="5"/>
+                <circle class="node" cx="168" cy="28" r="3"/>
+                <g class="arrow">
+                    <path d="M70 60h62"/>
+                    <path d="M118 44l18 16-18 16"/>
+                </g>
+            </svg>
+
+            <h1 id="title">正在前往正式主站</h1>
+            <p class="desc" id="desc">当前为镜像站，即将自动跳转到 Gaoxdwqxql 的正式主站。</p>
+
+            <div class="status" aria-live="polite">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">正在准备跳转…</span>
+            </div>
+
+            <div class="target-box">
+                <div class="target-info">
+                    <span class="target-label">正式主站地址</span>
+                    <span class="target-url" id="mainUrlText">https://gaoxdwqxql.dpdns.org/</span>
+                </div>
+                <button class="copy-btn" type="button" id="copyMainUrl">复制</button>
+            </div>
+
+            <div class="actions">
+                <a class="btn primary" id="goMainBtn" href="https://gaoxdwqxql.dpdns.org/">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg>
+                    <span>立即前往主站</span>
+                </a>
+                <a class="btn" href="https://sunwe.dpdns.org/app/PlainPad/" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm0 2.5L17.5 8H14V4.5zM7 12h10v2H7v-2zm0 4h7v2H7v-2zm0-8h4v2H7V8z" fill="currentColor"/></svg>
+                    <span>PlainPad</span>
+                </a>
+                <a class="btn" href="https://github.com/Gaoxdwqxql/" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z" fill="currentColor"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+
+            <p class="note">
+                如果未自动跳转，请点击“立即前往主站”。
+                此页面仅用于镜像站入口，不应部署到 <code>gaoxdwqxql.dpdns.org</code> 主站、<code>plainpad-files.pages.dev</code> CDN 或 <code>*.s.gy</code> 短链。
+            </p>
+        </main>
+
+        <div class="footer">
+            <p>
+                <span>Gaoxdwqxql · 镜像跳转页</span>
+                <svg class="heart" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#ef4444"/>
+                </svg>
+            </p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ==================== 配置 ====================
+        const MAIN_URL = 'https://gaoxdwqxql.dpdns.org/';
+        const MAIN_HOST = 'gaoxdwqxql.dpdns.org';
+
+        const $ = s => document.querySelector(s);
+
+        function showToast(msg, type = 'info') {
+            const el = $('#toast');
+            el.textContent = msg;
+            el.className = `toast show ${type}`;
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+        }
+
+        // ==================== 当前环境判断 ====================
+        const host = location.hostname;
+        const isMain = host === MAIN_HOST;
+        const isLocal = location.protocol === 'file:' || host === 'localhost' || host === '127.0.0.1';
+
+        $('#currentHost').textContent = host || '本地预览';
+        $('#mainUrlText').textContent = MAIN_URL;
+        $('#goMainBtn').href = MAIN_URL;
+
+        const title = $('#title');
+        const desc = $('#desc');
+        const statusText = $('#statusText');
+        const statusDot = $('#statusDot');
+
+        let redirectTimer = null;
+
+        function redirectToMain() {
+            if (redirectTimer) {
+                clearTimeout(redirectTimer);
+                redirectTimer = null;
+            }
+            location.replace(MAIN_URL);
+        }
+
+        if (isMain) {
+            // 防止误部署到主站造成循环
+            title.textContent = '当前已是正式主站';
+            desc.textContent = '无需跳转。如果你看到此页，说明镜像跳转页被误部署到了主站，请用完整主页替换。';
+            statusText.textContent = '主站模式 · 不自动跳转';
+            statusDot.style.background = 'var(--primary)';
+            statusDot.style.animation = 'none';
+            $('#goMainBtn').querySelector('span').textContent = '打开主站';
+        } else if (isLocal) {
+            title.textContent = '本地预览模式';
+            desc.textContent = '检测到本地环境，不会自动跳转。可以点击按钮手动前往正式主站。';
+            statusText.textContent = '本地预览 · 不自动跳转';
+            statusDot.style.background = 'var(--text-faint)';
+            statusDot.style.animation = 'none';
+        } else {
+            // 镜像站：短暂提示后自动跳转
+            statusText.textContent = '镜像站 · 即将自动跳转…';
+            redirectTimer = setTimeout(redirectToMain, 900);
+        }
+
+        // 点击“立即前往主站”时取消自动定时器，直接走链接
+        $('#goMainBtn').addEventListener('click', () => {
+            if (redirectTimer) {
+                clearTimeout(redirectTimer);
+                redirectTimer = null;
+            }
+        });
+
+        // ==================== 复制主站地址 ====================
+        $('#copyMainUrl').addEventListener('click', async () => {
+            let ok = false;
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(MAIN_URL);
+                    ok = true;
+                }
+            } catch (e) { /* 降级 */ }
+
+            if (!ok) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = MAIN_URL;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    ok = true;
+                } catch (e) { ok = false; }
+            }
+
+            if (ok) showToast('已复制主站地址', 'success');
+            else showToast('复制失败，请手动复制', 'error');
+        });
+    </script>
+</body>
+</html>
