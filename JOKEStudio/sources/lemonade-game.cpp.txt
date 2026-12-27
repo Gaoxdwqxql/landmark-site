@@ -1,0 +1,984 @@
+#include<iostream>
+#include<thread>
+#include<string>
+#include<random>
+
+#include<ctime>
+#include<algorithm>
+#include<stdexcept>
+#include<limits> 
+#include<climits> 
+#include<vector> 
+#include<iomanip>
+#include<sstream>
+#include<cmath>
+
+long long language=0;
+
+const long long pause_ms=0;
+const long long pause_story=0;
+const long double defa_lemapr=9; 
+const long double defa_spr=1;
+const long double defa_lempr=1;
+const long double defa_wpr=1;
+const long long defa_rent=10;
+const long long defa_rentdays=7;
+const long long startmon=100; 
+const long long defa_custmax=6;
+const long long defa_needmax=6;
+
+const long double SAT_BASE=10.0;
+const long double PRICE_DIV=13.0; 
+const long double ANCHOR=9.0;    
+const long double CURVE_K=0.02;   
+const long double CURVE_P=1.35;  
+
+long long hp=0;
+long long money=0;
+long long highmon=0;
+long long reputation=0;
+long long custmin=3;
+long long custmax=defa_custmax;
+long long needmin=1;
+long long needmax=defa_needmax;
+long long rent=defa_rent;
+long long rentdays=defa_rentdays;
+
+std::string input;
+
+std::vector<std::string> name={
+	"John","Mary","James","Emily",
+	"Michael","Sarah","David","Jessica",
+	"Robert","Anna","William","Elizabeth",
+	"Thomas","Jennifer","Daniel","Lisa",
+	"Karen", "Matthew","Nancy","Anthony",
+	"Margaret","Mark","Sandra","Steven",
+	"Ashley","Paul","Kimberly","Joshua",
+	"Donna","Kenneth","Carol","Kevin",
+	"Michelle","Brian","Amanda", "George",
+	"Melissa","Edward","Stephanie","Christopher",
+	"Gaoxdwqxql"
+};
+
+std::vector<std::string> achievement_list={
+	"Start-up capital - Collect start-up capital",
+	"The wealthy (I) - Own $1,000",
+	"The wealthy (II) - Own $5,000",
+	"The wealthy (III) - Own $10,000",
+	"The wealthy (IV) - Own $50,000",
+	"The wealthy (V) - Own $100,000",
+	"God - Own $9,223,372,036,854,775,807", 
+};
+
+std::vector<bool> achievement_get={false,false,false,false,false,false,false};
+
+std::vector<long long> achievement_cnt={0,0,0,0,0,0,0};
+
+std::vector<long long> achievement_money={
+	0,
+	1000,
+	5000,
+	10000,
+	50000,
+	100000,
+	9223372036854775807
+};
+
+long long namesize=name.size()-1;
+
+std::random_device rd;               
+std::seed_seq seed{rd(),rd(),rd(),(unsigned)time(nullptr)};
+std::mt19937 engine(seed);  
+std::uniform_int_distribution<long long> satisfaction(1,100);
+std::uniform_int_distribution<long long> custname(0,namesize);
+
+std::string ordnum(long long num){
+	if (num<0) return "error";
+	std::string strnum=std::to_string(num);
+	long long mod=num%10; 
+	long long mod2=num%100;
+	if(mod>=1&&mod<=3&&!(mod2>=11&&mod2<=13)) {
+		if(mod==1) return strnum+"st";
+		if(mod==2) return strnum+"nd";
+		return strnum+"rd";
+	}	
+	return strnum+"th";
+}
+
+void print_start_menu(){
+	std::cout<<"\n"; 
+	std::cout<<"====================\n";
+	std::cout<<"   Lemonade Game\n";
+	std::cout<<"(simulation management)\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"    Copyright (c)\n";
+	std::cout<<"    JOKE Studio\n";
+	std::cout<<"====================\n\n";
+}
+
+void print_main_menu(bool display_highmon=true){
+	std::cout<<"\n"; 
+	std::cout<<"********************\n";
+	std::cout<<"     Main Menu\n";
+	if(display_highmon){
+		std::cout<<"********************\n";
+		std::cout<<"Highest historical money: "<<highmon<<" $\n";
+	}
+	std::cout<<"********************\n";
+	std::cout<<"1. New game\n";
+	std::cout<<"2. Exit\n";
+	std::cout<<"3. Language\n";
+	std::cout<<"4. Help\n";
+	std::cout<<"********************\n";
+}
+
+void print_game_menu(long long days,long long remcust,bool startmon_b){
+	std::cout<<"********************\n";
+	std::cout<<"     Game Menu\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"The "<<ordnum(days)<<" day\n";
+	std::cout<<"Money: "<<money<<" $\n";
+	std::cout<<"HP: "<<hp<<"\n";
+	std::cout<<"Reputation: "<<reputation<<"\n";
+	std::cout<<"Remaining customers: "<<remcust<<" ";
+	if(remcust!=1) std::cout<<"people\n";
+	else std::cout<<"person\n";
+	long long remdays=days%rentdays==0?0:rentdays-days%rentdays;
+	std::cout<<"The remaining "<<remdays<<" day";
+	if(remdays) std::cout<<"s";
+	std::cout<<" will be deducted "<<rent<<" $ in rent\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"1. Purchase raw materials\n";
+	std::cout<<"2. Receive customers\n";
+	std::cout<<"3. Take inventory\n";
+	std::cout<<"4. Make lemonade\n";
+	std::cout<<"5. Adjust the selling price\n";
+	std::cout<<"6. Detailed information\n";
+	std::cout<<"7. Achievement\n";
+	std::cout<<"8. End today\n";
+	std::cout<<"9. End this round of the game\n";
+	std::cout<<"10. Exit Game\n";
+	std::cout<<"11. Help\n";
+	if(!startmon_b){
+		std::cout<<"12. (Only one) Collect start-up capital\n";
+	}
+	std::cout<<"********************\n\n";
+}
+
+void print_story(){
+	std::cout<<"\nBackstory\n";
+	std::cout<<"--------------------\n";
+	std::string text="You live in a small town. \nYou have decided to make a fortune by buying lemonade...";
+	for(size_t i=0;i<text.size();i++){
+		std::cout<<text[i]<<std::flush;
+		std::this_thread::sleep_for(std::chrono::milliseconds(pause_story));
+	}
+	std::cout<<"\n\n";
+}
+
+void print_help_menu(){
+	std::cout<<"\n********************\n";
+	std::cout<<"     Help menu\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"Playing method\n\n";
+	std::cout<<"1. Obtain startup funds\n";
+	std::cout<<"2. Determine the selling price (optional)\n";
+	std::cout<<"3. Purchasing\n";
+	std::cout<<"4. Making lemonade\n";
+	std::cout<<"5. Receiving customers\n";
+	std::cout<<"6. Go back to step 2\n";
+	std::cout<<"--------------------\n\n";
+	std::cout<<"Menu help\n";
+	std::cout<<"--------------------\n\n";
+	std::cout<<"Main Menu\n\n";
+	std::cout<<"1. New game - Start a new game\n";
+	std::cout<<"2. Exit - Exit the program\n";
+	std::cout<<"3. Language - Change display language\n";
+	std::cout<<"4. Help - Output this help\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"Game Menu\n\n";
+	std::cout<<"1. Purchase raw materials - Spend money to purchase raw materials\n";
+	std::cout<<"2. Receive customers - Sell lemonade to customers\n";
+	std::cout<<"3. Take inventory - Check the remaining quantity of raw materials and lemonade\n";
+	std::cout<<"4. Make lemonade - Spend raw materials to make lemonade\n";
+	std::cout<<"5. Adjust the selling price - Adjust the price of lemonade\n";
+	std::cout<<"6. Detailed information - Output detailed information about the game\n";
+	std::cout<<"7. Achievement - View detailed information and completion status of achievements\n";
+	std::cout<<"8. End today - Enter a new day\n";
+	std::cout<<"9. End this round of the game - Return to the main menu\n";
+	std::cout<<"10. Exit Game - Exit the program\n";
+	std::cout<<"11. Help - Output this help\n";
+	std::cout<<"12. (Only one) Collect start-up capital - Receive a start-up capital assistance to open a business\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"Press Enter to return...\n";
+	std::cout<<"********************\n\n"<<std::flush;
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+}
+
+long long isll(std::string &num){
+	if(num.empty()) return -1;
+	while(!num.empty()&&num[0]==' ') num.erase(num.begin());
+	if(num.empty()) return -1;
+	while(!num.empty()&&num[num.size()-1]==' ') num.pop_back();
+	for(size_t i=1;i<num.size();i++) if(num[i]=='-') return -2;
+	if(num[0]=='-'){
+		if(num.size()==1) return -2;
+		while(num[1]=='0'&&num.size()>2){
+			num.erase(num.begin()+1);
+		}
+	}
+	else{
+		while(num[0]=='0'&&num.size()>1){
+			num.erase(num.begin());
+		}
+	}	
+	if(!(num[0]>='0'&&num[0]<='9'||num[0]=='-')) return -2;
+	for(size_t i=1;i<num.size();i++){
+		if(!(num[i]>='0'&&num[i]<='9')) return -2;
+	}
+	std::string llmax=std::to_string(LLONG_MAX);
+	std::string llmin=(std::to_string(LLONG_MIN)).substr(1);
+	if(num[0]=='-'){
+		std::string tmp=num.substr(1); 
+		if(tmp.size()>llmin.size()) return -3;
+		if(tmp>llmin&&tmp.size()==llmin.size()) return -3;
+	}
+	else{
+		if(num.size()>llmax.size()) return -3;
+		if(num>llmax&&num.size()==llmax.size()) return -3;
+	}
+	return 0;
+}
+
+long long game(){
+	
+	std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+	std::cout<<"\nNew Game\n"<<std::flush;
+	std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+	
+	print_story();
+	std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+	
+	bool startmon_b=false;
+	hp=100;
+	long long sugar=0;
+	long long lemon=0;
+	long long water=0;
+	long long lemonade=0;
+	
+	long double spr=defa_spr;
+	long double lempr=defa_lempr;
+	long double wpr=defa_wpr;
+	long double lemapr=defa_lemapr;
+	
+	achievement_get={false,false,false,false,false,false,false};
+	
+	for(long long days=1;;days++){
+		std::cout<<"\nA new day.\n";
+		std::cout<<"Press Enter to continue...\n\n"<<std::flush;
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+		std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+		
+		long long remdays=days%rentdays==0?0:rentdays-days%rentdays;
+		long long renttmp=rent+(days%180==0?1:0);
+		if(renttmp>100000) renttmp=100000;
+		if(renttmp!=rent){
+			std::cout<<"The rent has gone up.\n";
+			std::cout<<"Current rent: "<<renttmp<<" $ / "<<rentdays<<" day";
+			if(rentdays!=1) std::cout<<"s";
+			std::cout<<"\n\n";
+			rent=renttmp;
+		}
+		if(remdays==0&&days!=1){
+			std::cout<<"The day for collecting rent has arrived.\n";
+			std::cout<<"[MONEY] -"<<rent<<" $ (rent)\n\n"<<std::flush;
+			money-=rent;
+			std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+		}
+		
+		std::uniform_int_distribution<long long> neednum(needmin,needmax);
+		std::uniform_int_distribution<long long> customer(custmin,custmax);
+		
+		long long custnum=customer(engine);
+		long long remcust=custnum;
+		std::vector<std::string> custlist;
+		for(long long i=0;i<custnum;i++){
+			std::string tmp=name[custname(engine)];
+			bool repeat=false;
+			for(size_t j=0;j<custlist.size();j++){
+				if(custlist[j]==tmp) {
+					repeat=true;
+					break;
+				}
+			}
+			if(repeat) {
+				i--;
+				continue;
+			}
+			custlist.push_back(tmp);
+		}
+		std::vector<long long> need;
+		for(long long i=0;i<custnum;i++){
+			need.push_back(neednum(engine));
+		}
+		
+		while(true){
+			
+			if(money<0) return 2;
+			
+			for(size_t i=1;i<achievement_list.size();i++){
+				if(!achievement_get[i]&&money>=achievement_money[i]){
+					std::cout<<"[ACHIEVEMENT] +"<<achievement_list[i]<<"\n\n"<<std::flush;
+					achievement_get[i]=true;
+					achievement_cnt[i]++;
+				}
+			}
+			
+			print_game_menu(days,remcust,startmon_b);
+			
+			while(true){
+				std::cout<<"Enter your choice: ";
+				if(!std::getline(std::cin,input)) return -1;
+				if(
+					input!="1"&&input!="2"&&
+					input!="3"&&input!="4"&&
+					input!="5"&&input!="6"&&
+					input!="7"&&input!="8"&&
+					input!="9"&&input!="10"&&
+					input!="11"&&(input!="12"||startmon_b)
+				){
+					std::cout<<"Error: unknown choice!\n\n";
+					
+				}
+				else break;
+			}
+			std::cout<<"\n";
+			
+			if(input=="1"){
+				std::cout<<"********************\n";
+				std::cout<<"Purchase raw materials\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"1. Sugar ( Price: "<<spr<<" $ )\n";
+				std::cout<<"2. Lemon ( Price: "<<lempr<<" $ )\n";
+				std::cout<<"3. Water ( Price: "<<wpr<<" $ )\n";
+				std::cout<<"--------------------\n";
+				if(money<std::min(spr,std::min(lempr,wpr))){
+					std::cout<<"Tip: You are currently unable to purchase any products!\n";
+					std::cout<<"--------------------\n";
+					std::cout<<"Press Enter to return...\n";
+					std::cout<<"********************\n\n"<<std::flush;
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+					continue; 
+				}
+				std::cout<<"Enter 'exit' to return to the game menu.\n";
+				std::cout<<"********************\n\n";
+				while(true){
+					if(money<std::min(spr,std::min(lempr,wpr))) break;
+					std::cout<<"Enter the number of the item you want to buy: ";
+					if(!std::getline(std::cin,input)) return -1;
+					if(input=="exit"){
+						std::cout<<"Exit.\n\n";
+						break;
+					}
+					if(input!="1"&&input!="2"&&input!="3"){
+						std::cout<<"Error: unknown choice!\n\n";
+						continue;
+					}
+					long long tmp;
+					std::string item;
+					if(input=="1"){
+						tmp=money/spr;
+						item="sugar";
+					}
+					else if(input=="2"){
+						tmp=money/lempr;
+						item="lemon";
+					}
+					else if(input=="3"){
+						tmp=money/wpr;
+						item="water";
+					}
+					std::cout<<"Tip: Currently, buy a maximum of "<<tmp<<" unit";
+					if(tmp!=1) std::cout<<"s";
+					std::cout<<" of this item.\n";
+					std::cout<<"\nEnter the quantity you wish to purchase: ";
+					if(!std::getline(std::cin,input)) return -1;
+					long long num;
+					long long code=isll(input);
+					if(code==-1) {
+						std::cout<<"Error: The input is empty!\n\n";
+						continue;
+					}
+					else if(code==-2){
+						std::cout<<"Error: The input is not a valid number!\n\n";
+						continue;
+					}
+					else if(code==-3){
+						std::cout<<"Error: The input is too extreme. \n";
+						std::cout<<"you can only buy a maximum of "<<tmp<<" unit";
+						if(tmp!=1) std::cout<<"s";
+						std::cout<<" of this item.\n\n";
+						continue;
+					}
+					else num=std::stoll(input);
+					if(num>tmp){
+						std::cout<<"Error: The input is too extreme. \n";
+						std::cout<<"you can only buy a maximum of "<<tmp<<" unit";
+						if(tmp!=1) std::cout<<"s";
+						std::cout<<" of this item.\n\n";
+						continue;
+					}
+					else if(num<=0){
+						std::cout<<"Error: You cannot buy 0 or negative units of this item!\n\n";
+						continue;
+					}
+					else{
+						std::cout<<"You have successfully purchased "<<num<<" "<<item;
+						if(num!=1) std::cout<<"s";
+						std::cout<<".\n";
+						if(item=="sugar") {
+							sugar+=num;
+							std::cout<<"[MONEY] - "<<spr*num<<" $\n";
+							std::cout<<"[INVENTORY] sugar + ";
+							money-=spr*num;
+						}
+						else if(item=="lemon") {
+							lemon+=num;
+							std::cout<<"[MONEY] - "<<lempr*num<<" $\n";
+							std::cout<<"[INVENTORY] lemon + ";
+							money-=lempr*num;
+						}
+						else if(item=="water") {
+							water+=num;
+							std::cout<<"[MONEY] - "<<wpr*num<<" $\n";
+							std::cout<<"[INVENTORY] water + ";
+							money-=wpr*num;
+						}
+						std::cout<<num<<"\n\n"<<std::flush;
+						std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+					}
+				} 
+			}
+			else if(input=="2"){
+				std::cout<<"********************\n";
+				std::cout<<"  Receive customers\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"There ";
+				if(remcust!=1) std::cout<<"are";
+				else std::cout<<"is";
+				std::cout<<" still "<<remcust<<" / "<<custnum<<" customer";
+				if(remcust!=1) std::cout<<"s";
+				std::cout<<" left today\n";
+				if(remcust==0){
+					std::cout<<"Tip: There are no customers today!\n";
+					std::cout<<"--------------------\n";
+					std::cout<<"Press Enter to return...\n";
+					std::cout<<"********************\n\n"<<std::flush;
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+					continue; 
+				}
+				long long minnum=needmax+1;
+				for(size_t i=0;i<need.size();i++){
+					if(need[i]<minnum) minnum=need[i];
+				}
+				if(lemonade<minnum){
+					std::cout<<"Tip: The inventory of lemonade is insufficient. We cannot serve any customers!\n";
+					std::cout<<"--------------------\n";
+					std::cout<<"Press Enter to return...\n";
+					std::cout<<"********************\n\n"<<std::flush;
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+					continue; 
+				}
+				std::cout<<"--------------------\n";
+				std::cout<<"Remaining customer list\n";
+				std::cout<<"----------\n";
+				for(size_t i=0;i<custlist.size();i++){
+					std::cout<<i+1<<". Name: "<<custlist[i]<<" / Need: "<<need[i]<<" cup";
+					if(need[i]!=1) std::cout<<"s";
+					std::cout<<" of lemonade\n";
+				}
+				std::cout<<"--------------------\n";
+				std::cout<<"Enter 'exit' to return to the game menu.\n";
+				std::cout<<"********************\n\n";
+				while(true){
+					minnum=needmax+1;
+					for(size_t i=0;i<need.size();i++){
+						if(need[i]<minnum) minnum=need[i];
+					}
+					if(remcust==0) break;
+					if(lemonade<minnum) break;
+					std::cout<<"Enter the customer number you wish to serve: ";
+					if(!std::getline(std::cin,input)) return -1;
+					if(input=="exit"){
+						std::cout<<"Exit.\n\n";
+						break;
+					}
+					bool tmp=false;
+					for(size_t i=0;i<custlist.size();i++){
+						if(input==std::to_string(i+1)) tmp=true;
+					}
+					if(!tmp){
+						std::cout<<"Error: unknown choice!\n\n";
+						continue;
+					}
+					long long num=std::stoll(input)-1;
+					if(lemonade<need[num]){
+						std::cout<<"Error: The inventory of lemonade is insufficient. Please make more lemonade!\n\n";
+					}
+					else{
+						std::cout<<"Customer served successfully!\n";
+						std::cout<<"You sold "<<need[num]<<" cup";
+						if(need[num]!=1) std::cout<<"s";
+						std::cout<<" of lemonade to "<<custlist[num]<<"!\n";
+						std::cout<<"[MONEY] + "<<need[num]*lemapr<<" $\n";
+						std::cout<<"[INVENTORY] lemonade - "<<need[num]<<"\n";
+						long long satisnum=satisfaction(engine);
+
+						long double linear=(lemapr-ANCHOR)/PRICE_DIV;  
+						long double penalty;
+						if (linear >= 0.0) penalty=ANCHOR/PRICE_DIV+linear+CURVE_K*std::pow(linear,CURVE_P);
+						else penalty=std::max((long double)(0),ANCHOR/PRICE_DIV+linear);
+						long long threshold=std::floor(SAT_BASE-reputation+penalty);
+					
+						if(satisnum>threshold){
+							std::cout<<"Customer "<<custlist[num]<<" felt satisfied!\n";
+							if(custmax<41) {
+								std::cout<<"[CUSTOMER] Maximum number of customers + 1\n";
+								custmax++;
+							}
+							if(reputation<10){
+								std::cout<<"[REPUTATION] Reputation + 1\n";
+								reputation++;
+							}
+							if(needmax<10){
+								std::cout<<"[CUSTOMER] Maximum demand per customer + 1\n";
+								needmax++;
+							}
+						}
+						else{
+							std::cout<<"Customer "<<custlist[num]<<" felt dissatisfied!\n";
+							if(custmax>custmin) {
+								std::cout<<"[CUSTOMER] Maximum number of customers - 1\n";
+								custmax--;
+							}
+							if(reputation>-10){
+								std::cout<<"[REPUTATION] Reputation - 1\n";
+								reputation--;
+							}
+							if(needmax>needmin){
+								std::cout<<"[CUSTOMER] Maximum demand per customer - 1\n";
+								needmax--;
+							}
+						}
+						std::cout<<"\n\n"<<std::flush;
+						remcust--;
+						lemonade-=need[num];
+						money+=need[num]*lemapr;
+						custlist.erase(custlist.begin()+num);
+						need.erase(need.begin()+num);
+						std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+						if(remcust>0){
+							std::cout<<"--------------------\n";
+							std::cout<<"Remaining customer list\n";
+							std::cout<<"----------\n";
+							for(size_t i=0;i<custlist.size();i++){
+								std::cout<<i+1<<". Name: "<<custlist[i]<<" / Need: "<<need[i]<<" cup";
+								if(need[i]!=1) std::cout<<"s";
+								std::cout<<" of lemonade\n";
+							}
+							std::cout<<"--------------------\n\n";
+						}
+						continue;
+					}
+				} 
+			}
+			else if(input=="3"){
+				std::cout<<"********************\n";
+				std::cout<<"     Inventory\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Sugar: "<<sugar<<"\n";
+				std::cout<<"Lemon: "<<lemon<<"\n";
+				std::cout<<"Water: "<<water<<"\n";
+				std::cout<<"Lemonade: "<<lemonade<<"\n"; 
+				std::cout<<"--------------------\n";
+				std::cout<<"Press Enter to return...\n";
+				std::cout<<"********************\n"<<std::flush;
+    			std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    			continue;
+			}
+			else if(input=="4"){
+				std::cout<<"********************\n";
+				std::cout<<"  Make lemonade\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Tip: To make one serving of lemonade, \n";
+				std::cout<<"you need 1 part sugar, 2 parts lemon, \n";
+				std::cout<<"and 4 parts water\n";
+				std::cout<<"--------------------\n";
+				long long maximum=std::min(sugar,std::min(lemon/2,water/4));
+				if(maximum==0){
+					std::cout<<"Tip: You are currently unable to make any lemonade!\n";
+					std::cout<<"--------------------\n";
+					std::cout<<"Press Enter to return...\n";
+					std::cout<<"********************\n\n"<<std::flush;
+					std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+					continue; 
+				}
+				std::cout<<"Enter 'exit' to return to the game menu.\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Currently, a maximum of "<<maximum<<" cup";
+				if(maximum!=1) std::cout<<"s";
+				std::cout<<" of lemonade can be made\n";
+				std::cout<<"********************\n\n";
+				while(true){
+					if(maximum==0) break;
+					std::cout<<"Enter the quantity of lemonade to be made: ";
+					if(!std::getline(std::cin,input)) return -1;
+					if(input=="exit"){
+						std::cout<<"Exit.\n\n";
+						break;
+					}
+					long long num;
+					long long code=isll(input);
+					if(code==-1) {
+						std::cout<<"Error: The input is empty!\n\n";
+						continue;
+					}
+					else if(code==-2){
+						std::cout<<"Error: The input is not a valid number!\n\n";
+						continue;
+					}
+					else if(code==-3){
+						std::cout<<"Error: The input is too extreme. \n";
+						std::cout<<"you can only make a maximum of "<<maximum<<" cup";
+						if(maximum!=1) std::cout<<"s";
+						std::cout<<" of lemonade\n\n";
+						continue;
+					}
+					else num=std::stoll(input);
+					
+					if(num>maximum){
+						std::cout<<"Error: The input is too extreme. \n";
+						std::cout<<"you can only make a maximum of "<<maximum<<" cup";
+						if(maximum!=1) std::cout<<"s";
+						std::cout<<" of lemonade\n\n";
+						continue;
+					}
+					else if(num<=0){
+						std::cout<<"Error: You cannot make 0 or negative cups of lemonade!\n\n";
+						continue;
+					}
+					else{
+						std::cout<<"Successfully made! You made "<<num<<" cup";
+						if(num!=1) std::cout<<"s";
+						std::cout<<" of lemonade in total.\n";
+						lemonade+=num;
+						sugar-=num;
+						lemon-=num*2;
+						water-=num*4;
+						std::cout<<"[INVENTORY] lemonade + "<<num<<"\n";
+						std::cout<<"[INVENTORY] sugar - "<<num<<"\n";
+						std::cout<<"[INVENTORY] lemon - "<<num*2<<"\n";
+						std::cout<<"[INVENTORY] water - "<<num*4<<"\n\n"<<std::flush;
+						maximum=std::min(sugar,std::min(lemon/2,water/4));
+						std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+						continue;
+					}
+				}
+			} 
+			else if(input=="5"){
+				std::cout<<"********************\n";
+				std::cout<<"Adjust the selling price\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Current selling price: "<<lemapr<<" $\n";
+				std::cout<<"Recommended selling price: "<<defa_lemapr<<"$\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Enter 'exit' to return to the game menu.\n";
+				std::cout<<"********************\n\n";
+				while(true){
+					long long num=0;
+					std::cout<<"Enter the new price: ";
+					if(!std::getline(std::cin,input)) return -1;
+					if(input=="exit"){
+						std::cout<<"Exit.\n\n";
+						break;
+					}
+					long long code=isll(input);
+					if(code==-1) {
+						std::cout<<"Error: The input is empty!\n\n";
+						continue;
+					}
+					else if(code==-2){
+						std::cout<<"Error: The input is not a valid number!\n\n";
+						continue;
+					}
+					else if(code==-3){
+						std::cout<<"Error: The input is too extreme. \n\n";
+						continue;
+					}
+					else num=std::stoll(input);
+					if(num<=0){
+						std::cout<<"Error: The selling price must be greater than 0 $ !\n\n";
+						continue;
+					}
+					else if(num>1000){
+						std::cout<<"Error: The input is too extreme. \n\n";
+						continue;
+					}
+					else{
+						if(num<wpr*4+lempr*2+spr){
+							std::cout<<"Pricing like this may cause you to lose money!\n";
+							std::cout<<"Are you sure? (Y/Other): ";
+							if(!std::getline(std::cin,input)) return -1;
+							if(input=="Y"||input=="y"){
+								std::cout<<"\nYour choice has been respected.\n";
+							}
+							else {
+								std::cout<<"\n";
+								continue;
+							}
+						}
+						else if(num==wpr*4+lempr*2+spr){
+							std::cout<<"Such pricing may leave you with no profit!\n";
+							std::cout<<"Are you sure? (Y/Other): ";
+							if(!std::getline(std::cin,input)) return -1;
+							if(input=="Y"||input=="y"){
+								std::cout<<"\nYour choice has been respected.\n";
+							}
+							else {
+								std::cout<<"\n";
+								continue;
+							}
+						}
+						else {
+							std::cout<<"The price adjustment is successful!\n";
+						}
+						lemapr=num;
+						std::cout<<"\nCurrent selling price: "<<lemapr<<" $\n\n";
+						continue;
+					}
+				}
+			}
+			else if(input=="6"){
+				std::cout<<"********************\n";
+				std::cout<<"Detailed information\n";
+				std::cout<<"--------------------\n";
+				std::cout<<"Minimum daily customer count: "<<custmin<<" / Maximum daily customer count: "<<custmax<<"\n";
+				std::cout<<"Minimum demand per customer: "<<needmin<<" / Maximum demand per customer: "<<needmax<<"\n";
+				std::cout<<"Pause time (ms): "<<pause_ms<<" / Backstory output interval (ms / character): "<<pause_story<<"\n";
+				std::cout<<"Default lemonade price ($ / cup): "<<defa_lemapr<<"\n\n";
+				std::cout<<"language: "<<language<<"\n\n";
+				std::cout<<"Language list\n";
+				std::cout<<"0 = English (US)\n";
+				std::cout<<"1 = English (UK)\n\n"; 
+				std::cout<<"HP: "<<hp<<" Money ($): "<<money<<"\n";
+				std::cout<<"Highest money in history ($): "<<highmon<<" / Reputation: "<<reputation<<"\n";	
+				std::cout<<"Game days: "<<days<<" / Total number of customers today: "<<custnum<<"\n";
+				std::cout<<"Number of remaining customers today: "<<remcust<<" / Start-up capital: "<<startmon<<"\n";
+				std::cout<<"Sugar inventory (unit): "<<sugar<<" / Lemon inventory (unit): "<<lemon<<"\n";
+				std::cout<<"Water inventory (unit): "<<water<<" / Lemonade inventory (unit): "<<lemonade<<"\n";
+				std::cout<<"Sugar price ($ / unit): "<<spr<<" / Lemon price ($ / unit): "<<lempr<<"\n";
+				std::cout<<"Water price ($ / unit): "<<wpr<<" / Lemonade price ($ / cup): "<<lemapr<<"\n\n";	
+				std::cout<<"Remaining customer list\n";
+				for(size_t i=0;i<custlist.size();i++){
+					std::cout<<i+1<<". Name: "<<custlist[i]<<" / Need: "<<need[i]<<" cup";
+					if(need[i]!=1) std::cout<<"s";
+					std::cout<<" of lemonade\n";
+				}	
+				std::cout<<"\n--------------------\n";
+				std::cout<<"Press Enter to return...\n";
+				std::cout<<"********************\n\n"<<std::flush;
+    			std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    			continue;
+			}
+			else if(input=="7"){
+				std::cout<<"********************\n";
+				std::cout<<"    Achievement\n";
+				std::cout<<"--------------------\n";
+				for(size_t i=0;i<achievement_list.size();i++){
+					std::cout<<(i+1)<<". "<<achievement_list[i]<<"\n";
+					std::cout<<"Completion status: ";
+					if(achievement_get[i]) std::cout<<"Completed.\n";
+					else {
+						if(i==0) {
+							std::cout<<"Unfinished\n";
+							std::cout<<"Total completion count: "<<achievement_cnt[i]<<"\n\n";
+							continue;
+						}
+						long double progress=(long double)(money)/(long double)(achievement_money[i])*100;
+						std::ostringstream oss;
+						oss<<std::fixed<<std::setprecision(18)<<progress;
+						std::string progressstr=oss.str();
+						while(progressstr[progressstr.size()-1]=='0'){
+							progressstr.pop_back();
+						}
+						if(progressstr[progressstr.size()-1]=='.') progressstr.pop_back();
+						std::cout<<"Unfinished\n";
+						std::cout<<"Progress: "<<money<<" / "<<achievement_money[i];
+						long long progress2=progress/5;
+						std::cout<<"\n[";
+						for(long long j=1;j<=progress2;j++){
+							std::cout<<"=";
+						}
+						for(long long j=progress2+1;j<=20;j++){
+							std::cout<<" ";
+						}
+						std::cout<<"]";
+						std::cout<<" "<<progressstr<<"%\n";
+					}
+					std::cout<<"Total completion count: "<<achievement_cnt[i]<<"\n\n";
+				}
+				std::cout<<"--------------------\n";
+				std::cout<<"Press Enter to return...\n";
+				std::cout<<"********************\n"<<std::flush;
+    			std::cin.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    			continue;
+			}
+			else if(input=="8") {
+				std::cout<<"Are you sure? (Y/Other): ";
+				if(!std::getline(std::cin,input)) return -1;
+				if(!(input=="Y"||input=="y")) {
+					std::cout<<"\n"; 
+					continue;
+				}
+				if(remcust!=0){
+					std::cout<<"\nYou missed "<<remcust<<" customer";
+					if(remcust!=1) std::cout<<"s!\n";
+					else std::cout<<"!\n";
+				} 
+				std::cout<<"\nThe day is over.\n"<<std::flush;
+				std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+				break;
+			}
+			else if(input=="9") {
+				std::cout<<"Are you sure? (Y/Other): ";
+				if(!std::getline(std::cin,input)) return -1;
+				if(input=="Y"||input=="y") return 4; 
+				else std::cout<<"\n"; 
+			}
+			else if(input=="10") {
+				std::cout<<"Are you sure? (Y/Other): ";
+				if(!std::getline(std::cin,input)) return -1;
+				if(input=="Y"||input=="y") return 1; 
+				else std::cout<<"\n"; 
+			}
+			else if(input=="11"){
+				print_help_menu();
+			}
+			else if(input=="12"){
+				std::cout<<"\nYou have received the start-up capital!\n";
+				std::cout<<"[MONEY] +"<<startmon<<" $ (start-up capital)\n";
+				std::cout<<"[ACHIEVEMENT] +"<<achievement_list[0]<<"\n\n"<<std::flush;
+				money+=startmon;
+				startmon_b=true;
+				achievement_get[0]=true;
+				achievement_cnt[0]++;
+				std::this_thread::sleep_for(std::chrono::milliseconds(pause_ms));
+			}
+		}
+	}
+	
+	std::cout<<"\n";
+	return 0;
+}
+
+int main(){
+	std::ios::sync_with_stdio(false);
+	print_start_menu();
+	
+	bool display=false;
+	
+	while(true){
+		print_main_menu(display);
+		while(true){
+			std::cout<<"Enter your choice: ";
+			if(!std::getline(std::cin,input)) return 1;
+			if(input!="1"&&input!="2"&&input!="3"&&input!="4"){
+				std::cout<<"Error: unknown choice!\n\n";
+			}
+			else break;
+		}
+		if(input=="2"){
+			std::cout<<"\nRespect your choice.\n";
+			if(display)std::cout<<"Highest historical money: "<<highmon<<" $\n";
+			std::cout<<"Thank you for playing!\n";
+			return 0;
+		}
+		else if(input=="3"){
+			std::cout<<"\n";
+			std::cout<<"********************\n";
+			std::cout<<"     Language\n";
+			std::cout<<"--------------------\n";
+			std::cout<<"Current language: ";
+			if(language==0) std::cout<<"English (US)";
+			else if(language==1) std::cout<<"English (UK)";
+			std::cout<<"\n";
+			std::cout<<"--------------------\n";
+			std::cout<<"1. English (US)\n";
+			std::cout<<"2. English (UK)\n";
+			std::cout<<"--------------------\n";
+			std::cout<<"Enter 'exit' to return to the main menu.\n";
+			std::cout<<"********************\n\n";
+			while(true){
+				std::cout<<"Enter your choice: ";
+				if(!std::getline(std::cin,input)) return 1;
+				if(input=="exit") break;
+				if(input!="1"&&input!="2"){
+					std::cout<<"Error: unknown choice!\n\n";
+					continue;
+				}
+				if(input==std::to_string(language+1)){
+					std::cout<<"Error: The current language is already ";
+					if(language==0) std::cout<<"English (US)";
+					else if(language==1) std::cout<<"English (UK)";
+					std::cout<<"\n\n";	
+					continue;
+				}
+				if(input=="1"){
+					std::cout<<"Success! The language has been changed to English (US) !\n\n";
+					language=0;
+					break;
+				}
+				else if(input=="2"){
+					std::cout<<"Success! The language has been changed to English (UK) !\n\n";
+					language=1;
+					break;
+				}
+			}
+		}
+		else if(input=="4"){
+			print_help_menu();
+		}
+		else{
+			display=true;
+			long long returnnum=game();
+			if(returnnum==-1) return 1;
+			if(returnnum==1){
+				if(money>highmon) highmon=money;
+				std::cout<<"\nYour choice has been respected.\n";
+				std::cout<<"Final profit of this round: "<<money<<" $\n";
+				std::cout<<"Highest historical money: "<<highmon<<" $\n";
+				std::cout<<"Thank you for playing!\n";
+				return 0;
+			}
+			else std::cout<<"Game Over!\n";
+			if(returnnum==2){
+				std::cout<<"You're bankrupt!\n";
+			}
+			else {
+				std::cout<<"You have ended your business!\n";
+			}
+			std::cout<<"Thank you for playing!\n";
+			std::cout<<"Final profit of this round: "<<money<<" $\n";
+			if(money>highmon) highmon=money;
+			money=0; 
+			reputation=0;
+			rent=defa_rent;
+			rentdays=defa_rentdays;
+			custmax=defa_custmax;
+			needmax=defa_needmax;
+			std::cout<<"Returning to the main menu in 1 second...\n";
+			std::cout<<std::flush;
+			std::this_thread::sleep_for(std::chrono::seconds(1));
+		}
+	}
+} 
