@@ -6,145 +6,47 @@
 <title>JOKE Inc. / JOKE Studio</title>
 <style>
 :root{
-  --bg:#ffffff;
-  --fg:#111111;
-  --muted:#666666;
-  --line:#dddddd;
-  --link:#0645ad;
-  --btn:#f5f5f5;
-  --code-bg:#f7f7f7;
-  --kw:#0000ff;
-  --str:#a31515;
-  --com:#008000;
-  --num:#098658;
-  --pre:#795e26;
+  --bg:#ffffff;--fg:#111111;--muted:#666666;--line:#dddddd;--link:#0645ad;--btn:#f5f5f5;
 }
 html[data-theme="dark"]{
-  --bg:#111111;
-  --fg:#eeeeee;
-  --muted:#999999;
-  --line:#333333;
-  --link:#8ab4f8;
-  --btn:#222222;
-  --code-bg:#1b1b1b;
-  --kw:#569cd6;
-  --str:#ce9178;
-  --com:#6a9955;
-  --num:#b5cea8;
-  --pre:#c586c0;
+  --bg:#111111;--fg:#eeeeee;--muted:#999999;--line:#333333;--link:#8ab4f8;--btn:#222222;
 }
 @media (prefers-color-scheme:dark){
   html:not([data-theme="light"]){
-    --bg:#111111;
-    --fg:#eeeeee;
-    --muted:#999999;
-    --line:#333333;
-    --link:#8ab4f8;
-    --btn:#222222;
-    --code-bg:#1b1b1b;
-    --kw:#569cd6;
-    --str:#ce9178;
-    --com:#6a9955;
-    --num:#b5cea8;
-    --pre:#c586c0;
+    --bg:#111111;--fg:#eeeeee;--muted:#999999;--line:#333333;--link:#8ab4f8;--btn:#222222;
   }
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  padding:40px 20px;
+  margin:0;padding:40px 20px;
   font:16px/1.7 system-ui,-apple-system,"Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
-  background:var(--bg);
-  color:var(--fg);
+  background:var(--bg);color:var(--fg);
 }
 header,main,footer{max-width:760px;margin:0 auto}
 header{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  gap:16px;
-  flex-wrap:wrap;
-  padding-bottom:16px;
-  border-bottom:1px solid var(--line);
-  margin-bottom:32px;
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:32px;
 }
-h1{
-  font-size:1.35rem;
-  font-weight:600;
-  margin:0;
-  letter-spacing:0;
-}
+h1{font-size:1.35rem;font-weight:600;margin:0}
 .btns{display:flex;gap:8px}
 button{
-  font:inherit;
-  font-size:.82rem;
-  color:var(--fg);
-  background:var(--btn);
-  border:1px solid var(--line);
-  padding:4px 10px;
-  cursor:pointer;
-  border-radius:0;
+  font:inherit;font-size:.82rem;color:var(--fg);background:var(--btn);
+  border:1px solid var(--line);padding:4px 10px;cursor:pointer;border-radius:0;
 }
 button:hover{border-color:var(--fg)}
-h2{
-  font-size:1.02rem;
-  font-weight:600;
-  margin:32px 0 12px;
-}
+h2{font-size:1.02rem;font-weight:600;margin:32px 0 12px}
 p{margin:0 0 12px}
 ul{margin:0;padding:0;list-style:none}
-li{
-  padding:12px 0;
-  border-top:1px solid var(--line);
-}
+li{padding:12px 0;border-top:1px solid var(--line)}
 li:last-child{border-bottom:1px solid var(--line)}
 .item-title{font-weight:600}
 .item-desc{color:var(--muted);font-size:.92rem;margin-top:2px}
 a{color:var(--link)}
 .links li{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .links .label{color:var(--muted)}
-details.source{
-  border-top:1px solid var(--line);
-  padding:10px 0;
-}
-details.source:last-of-type{border-bottom:1px solid var(--line)}
-summary{
-  cursor:pointer;
-  font-weight:600;
-  padding:6px 0;
-}
-.source-tools{
-  display:flex;
-  justify-content:flex-end;
-  margin:4px 0;
-}
-.copy-src{
-  font-size:.78rem;
-  padding:3px 9px;
-}
-pre{
-  margin:8px 0 0;
-  padding:12px;
-  background:var(--code-bg);
-  border:1px solid var(--line);
-  overflow:auto;
-  max-height:520px;
-  font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-}
-code{
-  white-space:pre;
-}
-.hl-kw{color:var(--kw)}
-.hl-str{color:var(--str)}
-.hl-com{color:var(--com)}
-.hl-num{color:var(--num)}
-.hl-pre{color:var(--pre)}
 footer{
-  margin-top:40px;
-  padding-top:16px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:.85rem;
+  margin-top:40px;padding-top:16px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.85rem;
 }
 </style>
 </head>
@@ -161,7 +63,7 @@ footer{
 <main>
   <section>
     <h2 data-zh="公司简介" data-en="About">公司简介</h2>
-    <p data-zh="JOKE Inc. 是一家独立软件发行方，发行主体为 JOKE Studio。工作室以单人形式运营，负责全部产品的设计、实现与维护。产品线包括 Android 工具软件、桌面实验程序与模拟类游戏。全部作品以开放源代码方式发布，采用 MIT 许可证。PlainPad 为独立项目，不属于 JOKE Studio 产品线。" data-en="JOKE Inc. is an independent software publisher operating through JOKE Studio. The studio is run by a single developer, responsible for the design, implementation, and maintenance of all products. The product line includes Android utilities, desktop experimental programs, and simulation games. All work is released as open source under the MIT License. PlainPad is an independent project and is not part of the JOKE Studio product line.">JOKE Inc. 是一家独立软件发行方，发行主体为 JOKE Studio。工作室以单人形式运营，负责全部产品的设计、实现与维护。产品线包括 Android 工具软件、桌面实验程序与模拟类游戏。全部作品以开放源代码方式发布，采用 MIT 许可证。PlainPad 为独立项目，不属于 JOKE Studio 产品线。</p>
+    <p data-zh="JOKE Inc. 是独立软件发行方，发行主体为 JOKE Studio。工作室负责全部 JOKE Studio 产品的设计、实现与维护。全部作品以开放源代码方式发布，采用 MIT 许可证。PlainPad 不属于 JOKE Studio 旗下，为独立项目。" data-en="JOKE Inc. is an independent software publisher operating through JOKE Studio. The studio designs, implements, and maintains all JOKE Studio products. All work is released as open source under the MIT License. PlainPad is not part of JOKE Studio; it is an independent project.">JOKE Inc. 是独立软件发行方，发行主体为 JOKE Studio。工作室负责全部 JOKE Studio 产品的设计、实现与维护。全部作品以开放源代码方式发布，采用 MIT 许可证。PlainPad 不属于 JOKE Studio 旗下，为独立项目。</p>
   </section>
 
   <section>
@@ -169,64 +71,38 @@ footer{
     <ul>
       <li>
         <div class="item-title">My 3A GAME / My3AGAME</div>
-        <div class="item-desc" data-zh="流程模拟程序，包含验证、下载与协议确认环节。源码见 GitHub 仓库。" data-en="Process simulation program with verification, download, and agreement stages. Source on GitHub.">流程模拟程序，包含验证、下载与协议确认环节。源码见 GitHub 仓库。</div>
-      </li>
-      <li>
-        <div class="item-title">0D Paint</div>
-        <div class="item-desc" data-zh="零维图像编辑工具，输出 8 字节单像素文件。" data-en="Zero-dimensional image editing tool that outputs an 8-byte single-pixel file.">零维图像编辑工具，输出 8 字节单像素文件。</div>
-      </li>
-      <li>
-        <div class="item-title">INPUT GAME</div>
-        <div class="item-desc" data-zh="输入测试程序，包含多轮字符复现任务。源码在本页公开。" data-en="Input testing program with multi-round character reproduction tasks. Source published on this page.">输入测试程序，包含多轮字符复现任务。源码在本页公开。</div>
-      </li>
-      <li>
-        <div class="item-title">Lemonade Game</div>
-        <div class="item-desc" data-zh="模拟经营游戏，包含定价、库存与声誉系统。源码在本页公开。" data-en="Business simulation game with pricing, inventory, and reputation systems. Source published on this page.">模拟经营游戏，包含定价、库存与声誉系统。源码在本页公开。</div>
-      </li>
-      <li>
-        <div class="item-title">GTA VI Launcher</div>
-        <div class="item-desc" data-zh="启动器程序，包含分阶段免责声明流程。源码在本页公开。" data-en="Launcher program with a staged disclaimer sequence. Source published on this page.">启动器程序，包含分阶段免责声明流程。源码在本页公开。</div>
-      </li>
-    </ul>
-  </section>
-
-  <section id="sources">
-    <h2 data-zh="公开源码" data-en="Source Code">公开源码</h2>
-    <p data-zh="以下为本页公开的源码。My3AGAME 源码请访问 GitHub 仓库。每个项目单独展示，打开后加载并高亮。" data-en="The source code below is published on this page. For My3AGAME, visit the GitHub repository. Each project is shown separately and loaded with syntax highlighting when opened.">以下为本页公开的源码。My3AGAME 源码请访问 GitHub 仓库。每个项目单独展示，打开后加载并高亮。</p>
-
-    <ul>
-      <li>
-        <div class="item-title">My 3A GAME / My3AGAME</div>
         <div class="item-desc">
-          <span data-zh="源码仓库" data-en="Repository">源码仓库</span>：
+          <span data-zh="流程模拟程序，源码托管于 GitHub。" data-en="Process simulation program. Source hosted on GitHub.">流程模拟程序，源码托管于 GitHub。</span>
           <a href="https://github.com/Gaoxdwqxql/My3AGAME" target="_blank" rel="noopener">github.com/Gaoxdwqxql/My3AGAME</a>
         </div>
       </li>
+
+      <li>
+        <div class="item-title">0D Paint</div>
+        <div class="item-desc" data-zh="零维图像编辑工具，输出单像素文件。" data-en="Zero-dimensional image editing tool that outputs a single-pixel file.">零维图像编辑工具，输出单像素文件。</div>
+      </li>
+
+      <li>
+        <div class="item-title">
+          <a href="./input-game.html">INPUT GAME</a>
+        </div>
+        <div class="item-desc" data-zh="输入测试程序，独立项目页公开源码。" data-en="Input testing program. Source published on its project page.">输入测试程序，独立项目页公开源码。</div>
+      </li>
+
+      <li>
+        <div class="item-title">
+          <a href="./lemonade-game.html">Lemonade Game</a>
+        </div>
+        <div class="item-desc" data-zh="模拟经营游戏，独立项目页公开源码。" data-en="Business simulation game. Source published on its project page.">模拟经营游戏，独立项目页公开源码。</div>
+      </li>
+
+      <li>
+        <div class="item-title">
+          <a href="./gta-vi-launcher.html">GTA VI Launcher</a>
+        </div>
+        <div class="item-desc" data-zh="启动器程序，独立项目页公开源码。" data-en="Launcher program. Source published on its project page.">启动器程序，独立项目页公开源码。</div>
+      </li>
     </ul>
-
-    <details class="source">
-      <summary><span data-zh="GTA VI Launcher 源码" data-en="GTA VI Launcher source">GTA VI Launcher 源码</span></summary>
-      <div class="source-tools">
-        <button class="copy-src" type="button" data-zh="复制" data-en="Copy">复制</button>
-      </div>
-      <pre><code class="cpp" data-src="sources/gta-vi-launcher.cpp.txt">Loading…</code></pre>
-    </details>
-
-    <details class="source">
-      <summary><span data-zh="Lemonade Game 源码" data-en="Lemonade Game source">Lemonade Game 源码</span></summary>
-      <div class="source-tools">
-        <button class="copy-src" type="button" data-zh="复制" data-en="Copy">复制</button>
-      </div>
-      <pre><code class="cpp" data-src="sources/lemonade-game.cpp.txt">Loading…</code></pre>
-    </details>
-
-    <details class="source">
-      <summary><span data-zh="INPUT GAME 源码" data-en="INPUT GAME source">INPUT GAME 源码</span></summary>
-      <div class="source-tools">
-        <button class="copy-src" type="button" data-zh="复制" data-en="Copy">复制</button>
-      </div>
-      <pre><code class="cpp" data-src="sources/input-game.cpp.txt">Loading…</code></pre>
-    </details>
   </section>
 
   <section>
@@ -255,39 +131,30 @@ footer{
 <script>
 (function () {
   var root = document.documentElement;
-
-  // ---------- 主题 ----------
   var THEME_LABEL = {
-    auto:  { zh: '跟随系统', en: 'Auto' },
-    light: { zh: '浅色',     en: 'Light' },
-    dark:  { zh: '深色',     en: 'Dark' }
+    auto:{zh:'跟随系统',en:'Auto'},
+    light:{zh:'浅色',en:'Light'},
+    dark:{zh:'深色',en:'Dark'}
   };
-  var themes = ['auto', 'light', 'dark'];
+  var themes = ['auto','light','dark'];
   var themeIdx = 0;
+  var lang = localStorage.getItem('jk-lang') === 'en' ? 'en' : 'zh';
 
-  function applyTheme(theme) {
-    if (theme === 'auto') {
-      root.removeAttribute('data-theme');
-    } else {
-      root.setAttribute('data-theme', theme);
-    }
+  function getLang(){ return lang; }
+
+  function applyTheme(theme){
+    if(theme === 'auto') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', theme);
     localStorage.setItem('jk-theme', theme);
     updateThemeLabel();
   }
 
-  function updateThemeLabel() {
-    var lang = getLang();
-    var t = themes[themeIdx];
-    document.getElementById('themeBtn').textContent = THEME_LABEL[t][lang];
+  function updateThemeLabel(){
+    document.getElementById('themeBtn').textContent = THEME_LABEL[themes[themeIdx]][getLang()];
   }
 
-  // ---------- 语言 ----------
-  var lang = localStorage.getItem('jk-lang') === 'en' ? 'en' : 'zh';
-
-  function getLang() { return lang; }
-
-  function applyLang() {
-    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+  function applyLang(){
+    document.querySelectorAll('[data-zh][data-en]').forEach(function(el){
       el.textContent = lang === 'en' ? el.dataset.en : el.dataset.zh;
     });
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
@@ -295,138 +162,20 @@ footer{
     updateThemeLabel();
   }
 
-  // ---------- 源码高亮 ----------
-  function escapeHtml(s) {
-    return s
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
-  function highlightCpp(src) {
-    var tokens = [];
-
-    function stash(html) {
-      tokens.push(html);
-      return '@@TOKEN' + (tokens.length - 1) + '@@';
-    }
-
-    var out = escapeHtml(src);
-
-    // 原始字符串 R"(...)"
-    out = out.replace(/R"\([\s\S]*?\)"/g, function (m) {
-      return stash('<span class="hl-str">' + m + '</span>');
-    });
-
-    // 普通字符串、字符
-    out = out.replace(/"(?:\\.|[^"\\])*"/g, function (m) {
-      return stash('<span class="hl-str">' + m + '</span>');
-    });
-    out = out.replace(/'(?:\\.|[^'\\])*'/g, function (m) {
-      return stash('<span class="hl-str">' + m + '</span>');
-    });
-
-    // 注释
-    out = out.replace(/\/\/[^\n]*/g, function (m) {
-      return stash('<span class="hl-com">' + m + '</span>');
-    });
-    out = out.replace(/\/\*[\s\S]*?\*\//g, function (m) {
-      return stash('<span class="hl-com">' + m + '</span>');
-    });
-
-    // 预处理指令
-    out = out.replace(/^[ \t]*#\w+/gm, '<span class="hl-pre">$&</span>');
-
-    // 关键字
-    out = out.replace(
-      /\b(alignas|alignof|and|and_eq|asm|auto|bitand|bitor|bool|break|case|catch|char|char8_t|char16_t|char32_t|class|compl|concept|const|consteval|constexpr|constinit|const_cast|continue|co_await|co_return|co_yield|decltype|default|delete|do|double|dynamic_cast|else|enum|explicit|export|extern|false|float|for|friend|goto|if|inline|int|long|mutable|namespace|new|noexcept|not|not_eq|nullptr|operator|or|or_eq|private|protected|public|register|reinterpret_cast|requires|return|short|signed|sizeof|static|static_assert|static_cast|struct|switch|template|this|thread_local|throw|true|try|typedef|typeid|typename|union|unsigned|using|virtual|void|volatile|wchar_t|while|xor|xor_eq)\b/g,
-      '<span class="hl-kw">$1</span>'
-    );
-
-    // 数字
-    out = out.replace(/\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/g, function (m) {
-      return '<span class="hl-num">' + m + '</span>';
-    });
-
-    // 还原占位符
-    out = out.replace(/@@TOKEN(\d+)@@/g, function (_, i) {
-      return tokens[+i];
-    });
-
-    return out;
-  }
-
-  async function loadSource(el) {
-    var src = el.dataset.src;
-    el.dataset.loaded = '1';
-    el.textContent = 'Loading…';
-
-    try {
-      var res = await fetch(src, { cache: 'no-store' });
-      if (!res.ok) throw new Error(String(res.status));
-      var text = await res.text();
-      el.dataset.raw = text;
-      el.innerHTML = highlightCpp(text);
-    } catch (e) {
-      el.textContent = lang === 'en'
-        ? 'Failed to load ' + src + '. Place the file in the same directory.'
-        : '无法加载 ' + src + '。请确认文件已放置在站点同目录。';
-    }
-  }
-
-  // ---------- 事件 ----------
-  document.getElementById('themeBtn').addEventListener('click', function () {
+  document.getElementById('themeBtn').addEventListener('click', function(){
     themeIdx = (themeIdx + 1) % themes.length;
     applyTheme(themes[themeIdx]);
   });
 
-  document.getElementById('langBtn').addEventListener('click', function () {
+  document.getElementById('langBtn').addEventListener('click', function(){
     lang = lang === 'en' ? 'zh' : 'en';
     localStorage.setItem('jk-lang', lang);
     applyLang();
   });
 
-  document.querySelectorAll('details.source').forEach(function (d) {
-    var code = d.querySelector('code[data-src]');
-    if (!code) return;
-    d.addEventListener('toggle', function () {
-      if (d.open && !code.dataset.loaded) {
-        loadSource(code);
-      }
-    });
-  });
-
-  document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.copy-src');
-    if (!btn) return;
-
-    var details = btn.closest('details');
-    var code = details ? details.querySelector('code') : null;
-    if (!code || !code.dataset.raw) {
-      btn.textContent = lang === 'en' ? 'Not loaded' : '未加载';
-      setTimeout(function () {
-        btn.textContent = lang === 'en' ? 'Copy' : '复制';
-      }, 1200);
-      return;
-    }
-
-    navigator.clipboard.writeText(code.dataset.raw).then(function () {
-      btn.textContent = lang === 'en' ? 'Copied' : '已复制';
-      setTimeout(function () {
-        btn.textContent = lang === 'en' ? 'Copy' : '复制';
-      }, 1200);
-    }).catch(function () {
-      btn.textContent = lang === 'en' ? 'Failed' : '复制失败';
-      setTimeout(function () {
-        btn.textContent = lang === 'en' ? 'Copy' : '复制';
-      }, 1200);
-    });
-  });
-
-  // ---------- 初始化 ----------
   var savedTheme = localStorage.getItem('jk-theme');
   themeIdx = themes.indexOf(savedTheme);
-  if (themeIdx === -1) themeIdx = 0;
+  if(themeIdx === -1) themeIdx = 0;
 
   applyTheme(themes[themeIdx]);
   applyLang();
