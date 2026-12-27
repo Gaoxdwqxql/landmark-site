@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INPUT GAME · JOKE Studio</title>
+<link rel="stylesheet" href="assets/project.css">
+</head>
+<body>
+<main>
+  <div class="top">
+    <a href="./index.html">← JOKE Studio</a>
+    <span>JOKE Inc. / JOKE Studio</span>
+  </div>
+
+  <h1>INPUT GAME</h1>
+  <p>输入测试程序，包含多轮随机字符复现任务与限时判定。</p>
+  <div class="meta">语言：C++ · 许可证：MIT · 源码文件：sources/input-game.cpp.txt</div>
+
+  <div class="toolbar">
+    <span>源码</span>
+    <button id="copyBtn" type="button">复制源码</button>
+  </div>
+  <pre><code id="code"></code></pre>
+</main>
+
+<script src="assets/project.js"></script>
+<script>
+const codeEl = document.getElementById('code');
+JokeViewer.load(codeEl, 'sources/input-game.cpp.txt');
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const raw = codeEl.dataset.raw;
+  if (!raw) return;
+  await navigator.clipboard.writeText(raw);
+  const btn = document.getElementById('copyBtn');
+  btn.textContent = '已复制';
+  setTimeout(() => btn.textContent = '复制源码', 1200);
+});
+</script>
+</body>
+</html>
