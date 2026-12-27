@@ -1,0 +1,276 @@
+#include<iostream>
+#include<thread>
+#include<chrono>
+#include<iomanip>
+#include<sstream>
+#include<string>
+#include<random>
+#include<cstdlib>
+#include<ctime>
+#include<limits> 
+
+using namespace std;  
+const long long start_times_ms=10000;
+const string rickroll_url="https://www.bilibili.com/video/BV1GJ411x7h7/";
+
+std::random_device rd;               
+std::seed_seq seed{rd(),rd(),rd(),(unsigned)time(nullptr)};
+std::mt19937 engine(seed);  
+std::uniform_int_distribution<long long> rd_game_size_MB(130000,160000);
+std::uniform_int_distribution<long long> rd_network_speed_Mbps(800,1500);
+
+const string DISCLAIMER=R"(
+SOFTWARE DISCLAIMER
+
+Last updated: December 27, 2026
+Software: GTA6 (Grand Theft Auto VI)
+Provider/Distributor: JOKE Inc.
+Jurisdiction: General jurisdiction; see Section 11
+
+1. NO AFFILIATION OR AUTHORIZATION
+If this Software is a cracked, modified, patched, or 
+otherwise unauthorized version of GTA6 (Grand Theft Auto VI), 
+JOKE Inc. is not affiliated with, endorsed by, sponsored by,
+or authorized by the original software developer, publisher, 
+or rights holder. GTA6 and all related trademarks, copyrights, 
+and other intellectual property rights remain the property of 
+their respective owners, including without limitation Rockstar 
+Games, Take-Two Interactive, and their affiliates. Nothing in 
+this Disclaimer creates any agency, partnership, joint venture,
+employment, or fiduciary relationship.
+
+2. NO WARRANTY
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE," WITHOUT 
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT 
+LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, RELIABILITY, SECURITY, 
+OR UNINTERRUPTED OPERATION. JOKE INC. DOES NOT WARRANT THAT THE 
+SOFTWARE WILL BE ERROR-FREE, VIRUS-FREE, SAFE, LEGAL IN YOUR 
+JURISDICTION, OR COMPATIBLE WITH YOUR SYSTEM. No advice or information, 
+whether oral or written, obtained from JOKE Inc. creates any 
+warranty not expressly stated here.
+
+3. ASSUMPTION OF RISK
+By downloading, installing, accessing, or using the Software, 
+you acknowledge and agree that: 
+(a) you do so entirely at your own risk; 
+(b) you are solely responsible for determining whether your use 
+is lawful in your jurisdiction; 
+(c) you are solely responsible for complying with all applicable 
+laws, regulations, and third-party rights; 
+(d) you are solely responsible for any damage to your device, 
+network, data, accounts, or business;
+(e) you should not use the Software in production, commercial, 
+security-sensitive, or mission-critical environments.
+
+4. NO LIABILITY
+To the maximum extent permitted by applicable law, JOKE Inc. and 
+its owners, contributors, affiliates, and agents shall not be 
+liable for any direct, indirect, incidental, special, consequential, 
+xemplary, or punitive damages, including but not limited to loss 
+of data, loss of profits, loss of business, system failure, malware 
+infection, account suspension, legal penalties, or third-party 
+claims, arising from or related to the Software or your use of it. 
+Nothing in this Disclaimer excludes or limits any liability that 
+cannot be excluded or limited under applicable mandatory law.
+
+5. SECURITY AND MALWARE WARNING
+Cracked or modified software may contain malware, spyware, 
+backdoors, or other harmful components. JOKE Inc. does not 
+guarantee the security or integrity of the Software. You should 
+scan files, use isolated test environments, and avoid providing 
+sensitive credentials or personal data. You are responsible for 
+maintaining appropriate backups and security measures.
+
+6. NO SUPPORT OR UPDATES
+JOKE Inc. is not obligated to provide support, updates, patches, 
+bug fixes, documentation, or maintenance. Any support provided is 
+voluntary and may be discontinued at any time without notice. JOKE 
+Inc. may modify, suspend, or discontinue any part of the Software 
+without liability.
+
+7. INTELLECTUAL PROPERTY AND LEGAL COMPLIANCE
+You acknowledge that the Software may infringe or violate intellectual 
+property rights or license terms. You agree not to redistribute, sell, 
+sublicense, or commercially exploit the Software where prohibited by 
+law. If you are a rights holder and believe this Software infringes 
+your rights, contact Please refer to the official website for removal. 
+You must comply with all applicable copyright, trademark, consumer 
+protection, and other laws.
+
+8. INDEMNIFICATION
+You agree to indemnify, defend, and hold harmless JOKE Inc. and 
+its affiliates from and against any claims, damages, liabilities, 
+costs, and expenses, including reasonable legal fees, arising from 
+your use of the Software or your violation of any law or third-party 
+right. This obligation survives termination or cessation of use.
+
+9. USER REPRESENTATIONS AND LAWFUL USE
+You represent that you have the legal capacity to enter into this 
+Disclaimer and that you will not use the Software for any unlawful, 
+fraudulent, abusive, or harmful purpose. You must not use the 
+Software to violate any law, infringe any right, interfere with 
+any system, or distribute malicious code. You are responsible for 
+obtaining any authorization required in your jurisdiction.
+
+10. EXPORT, SANCTIONS, AND REGULATORY COMPLIANCE
+You must comply with all applicable export control, sanctions, 
+and regulatory laws. You may not use or export the Software where 
+prohibited by such laws. JOKE Inc. does not represent that the 
+Software is lawful, available, or appropriate in any particular 
+jurisdiction.
+
+11. GOVERNING LAW AND GENERAL JURISDICTION
+This Disclaimer is governed by the laws applicable at the user's 
+principal place of residence, without regard to conflict-of-law 
+rules, except where mandatory law requires the application of 
+another law. Any dispute arising out of or relating to this 
+Disclaimer or the Software shall be subject to the non-exclusive 
+jurisdiction of the courts of competent jurisdiction at the 
+user's principal place of residence, unless mandatory law requires 
+a different forum. Nothing in this section prevents a party from 
+seeking interim or injunctive relief from any court of competent 
+jurisdiction.
+
+12. SEVERABILITY
+If any provision of this Disclaimer is held invalid, illegal, 
+or unenforceable, that provision shall be modified to the minimum 
+extent necessary or severed, and the remaining provisions shall 
+remain in full force and effect.
+
+13. NO WAIVER
+No failure or delay by JOKE Inc. in enforcing any provision of 
+this Disclaimer constitutes a waiver of that provision or any 
+other provision. Any waiver must be in writing and is effective 
+only for the specific instance stated.
+
+14. ENTIRE AGREEMENT
+This Disclaimer, together with any additional terms posted by 
+JOKE Inc., constitutes the entire agreement regarding use of the 
+Software and supersedes all prior or contemporaneous statements, 
+representations, or agreements. Headings are for convenience only 
+and do not affect interpretation.
+
+15. SURVIVAL
+The provisions concerning no affiliation, no warranty, assumption 
+of risk, no liability, indemnification, intellectual property, 
+governing law, and general jurisdiction survive termination, 
+suspension, or cessation of use of the Software.
+
+16. CHANGES TO THIS DISCLAIMER
+JOKE Inc. may revise this Disclaimer at any time by posting an 
+updated version. The updated version is effective when posted 
+unless stated otherwise. Continued use of the Software after 
+posting constitutes acceptance of the revised Disclaimer.
+
+17. ACCEPTANCE
+By downloading, installing, accessing, or using the Software, 
+you confirm that you have read, understood, and agreed to this 
+Disclaimer. If you do not agree, do not download, install, access, 
+or use the Software.
+
+Contact: Please refer to the official website
+)";
+
+long long openUrl(string url){
+	string cmd;
+	#if defined(_WIN32)
+    	cmd="start \"\" \"" +url+"\"";
+	#elif defined(__APPLE__)
+    	cmd="open \""+url+"\"";
+	#elif defined(__linux__)
+    	cmd="xdg-open \""+url+"\"";
+	#else
+    	#error "Unsupported platform"
+	#endif
+	if(system(cmd.c_str())){
+		cout<<"\nFailed to open!\n";
+		return 1;
+	}
+	return 0;
+}
+
+long long Mbps_to_MBps(long long Mbps){
+	return Mbps/8;
+}
+
+int main(){
+	ios::sync_with_stdio(false); 
+	cout<<"=====================================\n";
+	cout<<"GTA VI Free Cracked Version Launcher\n";
+	cout<<"-------------------------------------\n";
+	cout<<"    Launcher Version: v1.0.0.0\n"; 
+	cout<<"=====================================\n\n";
+	
+	string tmpstr;
+	cout<<"Before using the product, please read our disclaimer...\n\n"; 
+	cout<<"Press Enter to continue...\n\n"<<std::flush;
+	cin.ignore(numeric_limits<streamsize>::max(),'\n');
+	for(long long i=0;i<DISCLAIMER.size();i++){
+		if(DISCLAIMER[i]=='\n'&&DISCLAIMER[i+1]=='\n') {
+			cout<<tmpstr;
+			tmpstr="";
+			cout<<"\n\nPress Enter to continue...\n"<<std::flush;
+			cin.ignore(numeric_limits<streamsize>::max(),'\n');
+		}
+		tmpstr+=DISCLAIMER[i];
+	}
+
+	string input;
+	cout<<"\nI have fully read, understood, and fully agree to the disclaimer(Y/Other): ";
+	if(!getline(cin,input)){
+		cout<<"\nExit.";
+		return 1;
+	}
+	if(input!="Y"&&input!="y"){
+		cout<<"\nExit.";
+		return 1;
+	}
+	
+	
+	long long gamesize_MB=rd_game_size_MB(engine);
+	long long downloaded_MB=0,speed_Mbps=0,time_ms=0;
+	double tmp1=0,tmp2=0;
+	string sec;
+	cout<<"Download Game... \n";
+	while(downloaded_MB<gamesize_MB){
+		if(time_ms%500==0) speed_Mbps=rd_network_speed_Mbps(engine);
+		if(downloaded_MB>10000){
+			tmp1=double(downloaded_MB)/time_ms*1000; 
+			tmp2=(gamesize_MB-downloaded_MB)/(tmp1==0?1:tmp1);
+			ostringstream oss;
+			oss<<fixed<<setprecision(2)<<tmp2;
+			sec=oss.str();
+		}
+		cout<<"\rRemaining time: ";
+		if(downloaded_MB>10000){
+			cout<<sec<<" second"<<(tmp2!=1?"s":"");
+		}
+		else {
+			cout<<"calculating";
+		}
+			cout<<" | "
+			<<fixed<<setprecision(3)
+			<<double(downloaded_MB)/1000<<" GB / "
+			<<gamesize_MB/1000<<" GB "
+			<<"| Network speed: "<<speed_Mbps<<" Mbps | "
+			<<double(downloaded_MB)/gamesize_MB*100<<" %"
+			<<"       "<<std::flush;
+		if(time_ms%500==0) downloaded_MB+=Mbps_to_MBps(speed_Mbps)/2;
+		time_ms+=10;
+		this_thread::sleep_for(chrono::milliseconds(10));
+	}
+	std::cout<<"\n\n";
+	for(long long i=1;i<=start_times_ms/10;i++){
+		double tmp=start_times_ms/1000-double(i)/100;
+		ostringstream oss;
+		oss<<fixed<<setprecision(2)<<tmp;
+		sec=oss.str();
+		cout<<"\rStarting Game... ( Remaining time:"
+			<<sec<<" second"<<(tmp!=1?"s":"")
+			<<" )     "<<std::flush;
+		this_thread::sleep_for(chrono::milliseconds(10));
+	}
+	cout<<"\nExit.\n";
+	return openUrl(rickroll_url);
+} 
