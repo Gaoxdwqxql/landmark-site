@@ -1,0 +1,207 @@
+#include<iostream>
+#include<ctime>
+#include<string>
+#include<random>
+#include<thread>
+#include<chrono>
+
+std::random_device rd;               
+std::seed_seq seed{rd(),rd(),rd(),(unsigned)time(nullptr)};
+std::mt19937 engine(seed);  
+std::uniform_int_distribution<int> charset(33,126);
+std::uniform_int_distribution<int> shortwait(0,100);
+std::uniform_int_distribution<int> lastwait(3,10); 
+
+// If you want to quickly experience the process, 
+// please open the following comment block (highly discouraged)
+
+/*
+#define _FAST_
+*/
+
+// If you want to experience this process in a simple way,
+// please open the following comment block (highly discouraged)
+
+/*
+#define _EASY_
+*/
+ 
+// If you want to experience this process without hands-on operation,
+// please open the following comment block (strongly not recommended)
+
+/*
+#define _AUTO_
+*/
+
+void print_progress(bool dispbit=true){
+	#ifdef _FAST_
+	std::cout<<"[====================] ";
+	if(dispbit) std::cout<<"0 bit / 0 bit ";
+	std::cout<<"100%";
+	std::cout<<std::flush<<"\n";
+	#else
+	int tmp=1;
+	for(int i=1;i<=99;i++){
+		std::cout<<"\r[";
+		if(i%5==0) tmp++;
+		if(tmp==20) tmp--;
+		for(int j=1;j<=tmp;j++){
+			std::cout<<"=";
+		}
+		for(int j=tmp+1;j<=20;j++){
+			std::cout<<" ";
+		}
+		std::cout<<"] ";
+		if(dispbit) std::cout<<"0 bit / 0 bit ";
+		std::cout<<i<<"%"<<std::flush;
+		std::this_thread::sleep_for(std::chrono::milliseconds(shortwait(engine)));
+	}
+	std::this_thread::sleep_for(std::chrono::seconds(lastwait(engine)));
+	std::cout<<"\r[====================] ";
+	if(dispbit) std::cout<<"0 bit / 0 bit ";
+	std::cout<<"100%";
+	std::cout<<std::flush<<"\n";
+	#endif
+}
+void print_start_menu(){
+	std::cout<<"====================\n";
+	std::cout<<"     INPUT GAME\n";
+	#ifdef _FAST_
+	std::cout<<"(FAST) ";
+	#endif
+	#ifdef _EASY_
+	std::cout<<"(EASY) ";
+	#endif 
+	#ifdef _AUTO_
+	std::cout<<"(AUTO)";
+	#endif
+	std::cout<<"\n--------------------\n";
+	std::cout<<"     Copyright (c)\n";
+	std::cout<<"JOKE Studio & JOKE Inc.\n";
+	std::cout<<"====================\n\n";
+}
+void print_ad(){
+	std::cout<<"********************\n";
+	std::cout<<"Support our works: My3AGAME\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"For detailed information, \n";
+	std::cout<<"please visit the official website of JOKE Studio!\n\n";
+	#ifndef _FAST_
+	for(int i=10;i>0;i--){
+		std::cout<<"\rRemaining time: "<<i<<" second";
+		if(i!=1) std::cout<<"s";
+		std::cout<<"   "<<std::flush;
+		std::this_thread::sleep_for(std::chrono::seconds(1));
+	}
+	std::cout<<"\n********************\n\n\n";
+	#else
+	std::cout<<"********************\n\n\n"; 
+	#endif
+}
+int main(){
+	
+	std::ios::sync_with_stdio(false);
+	
+	std::string input;
+	
+	print_start_menu();
+	
+	print_ad();
+	
+	std::cout<<"Downloading art resources...\n";
+	print_progress();
+	std::cout<<"Done!\n";
+	std::cout<<"Downloading dependencies...\n";
+	print_progress();
+	std::cout<<"Done!\n";
+	
+	std::cout<<"\n      MAIN MENU\n";   
+	std::cout<<"--------------------\n";
+	std::cout<<"1. New game\n";
+	std::cout<<"--------------------\n";
+	std::cout<<"Input your choice: ";
+	if(!std::getline(std::cin,input)) return 1;
+	while(true){
+		if(input!="1"){
+			std::cout<<"Error: unknown choice!\n\n";
+			std::cout<<"Input your choice: ";
+			if(!std::getline(std::cin,input)) return 1;
+		}
+		else break;
+	}
+	
+	int i_max;
+	#ifdef _EASY_
+	i_max=10;
+	#else
+	i_max=10000;
+	#endif
+	
+	std::cout<<"\nNEW GAME!\n\n";
+	for(int i=1;i<=i_max;i++){
+		int diff=i/100;
+		std::uniform_int_distribution<int> codelength(i/100>20?i/100:20,i/50>40?i/50:40);
+		std::string code;
+		#ifdef _EASY_
+		code.push_back(char(charset(engine)));
+		#else
+		int length=codelength(engine);
+		for(int j=0;j<length;j++){
+			code.push_back(char(charset(engine)));
+		}
+		#endif
+		input="";
+		double time1;
+		#ifdef _EASY_
+		time1=100;
+		#else
+		time1=(50000/double(i)>50?50:50000/double(i));
+		#endif
+		
+		std::string time2=std::to_string(time1);
+		while(time2[time2.size()-1]=='0'){
+			time2.pop_back();
+		} 
+		if(time2[time2.size()-1]=='.') time2.pop_back();
+		
+		std::cout<<"********************\n";
+		std::cout<<"Round "<<i<<" / "<<i_max<<"\n";
+		std::cout<<"Difficulty: "<<diff<<" / "<<i_max/100<<"\n";
+		std::cout<<"Time limit for this round: "
+		<<time2 
+		<<" seconds";
+		std::cout<<"\n";
+		std::cout<<"Note: You need to enter a string that matches the example exactly\n\n";
+		std::cout<<"Example: "<<code<<"\n";
+		#ifndef _AUTO_
+		std::cout<<"Input: ";
+		auto t0=std::chrono::steady_clock::now();
+		if(!std::getline(std::cin,input)) return 1;
+		auto t1=std::chrono::steady_clock::now();
+		if(std::chrono::duration<double>(t1-t0).count()>time1){
+			std::cout<<"\nInput is too slow! Exit. Score: "<<i/100;
+			return 1;
+		}
+		if(input!=code) {
+			std::cout<<"\nInput error! Exit. Score: "<<i/100;
+			return 1;
+		}
+		else{
+			std::cout<<"\nInput correct! Enter the next round in one second...\n";
+			std::cout<<"********************\n\n"<<std::flush;
+			#ifndef _FAST_
+			std::this_thread::sleep_for(std::chrono::seconds(1));
+			#endif
+		}
+		#else
+		std::cout<<"Input: "<<code<<"\n";
+		std::cout<<"\nInput correct! Enter the next round in one second...\n";
+		std::cout<<"********************\n\n"<<std::flush;
+		#ifndef _FAST_
+		std::this_thread::sleep_for(std::chrono::milliseconds(100));
+		#endif
+		#endif
+	}
+	std::cout<<"\nYou win!\n";
+	return 0;
+} 
