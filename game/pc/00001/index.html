@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>美股交易模拟器 · 无限时长</title>
+<style>
+:root{
+  --bg:#0f1115;
+  --panel:#141821;
+  --line:#1e2229;
+  --line2:#262b34;
+  --text:#e6e8ec;
+  --muted:#7b8391;
+  --up:#2ebd85;
+  --down:#f0616d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:13px;line-height:1.5;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 336px;height:100vh}
+
+/* main */
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{
+  display:flex;align-items:center;gap:28px;
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  flex-shrink:0;flex-wrap:wrap;
+}
+.ident .sym{font-size:16px;font-weight:700;letter-spacing:.4px}
+.ident .sub{font-size:11px;color:var(--muted);margin-top:2px}
+
+.pricewrap{display:flex;align-items:baseline;gap:10px}
+.price{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.price.up{color:var(--up)}
+.price.down{color:var(--down)}
+.change{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.change.up{color:var(--up)}
+.change.down{color:var(--down)}
+
+.metrics{display:flex;gap:24px;margin-left:auto}
+.metric{display:flex;flex-direction:column;gap:2px}
+.metric span{font-size:11px;color:var(--muted)}
+.metric b{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.chartwrap{flex:1;min-height:0;position:relative;overflow:hidden}
+#chart{display:block;width:100%;height:100%;cursor:crosshair}
+
+.toolbar{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;border-top:1px solid var(--line);flex-shrink:0;
+}
+.toolbar .spacer{flex:1}
+.hint{font-size:11px;color:var(--muted)}
+
+.btn{
+  background:#1c2029;color:var(--text);border:1px solid var(--line2);
+  border-radius:8px;padding:8px 16px;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:inherit;
+  transition:background .14s ease,border-color .14s ease,transform .08s ease;
+}
+.btn:hover{background:#232833;border-color:#323846}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:#2a5db0;border-color:#2a5db0;color:#fff}
+.btn.primary:hover{background:#3269c2}
+
+.seg{display:flex;background:#141821;border:1px solid var(--line2);border-radius:8px;padding:2px;gap:2px}
+.seg button{
+  background:transparent;border:none;color:var(--muted);
+  padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:background .14s,color .14s;
+}
+.seg button:hover{color:var(--text)}
+.seg button.on{background:#232833;color:var(--text)}
+
+/* side */
+.side{border-left:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto}
+.card{padding:16px 18px;border-bottom:1px solid var(--line)}
+.card h3{
+  font-size:11px;font-weight:600;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+}
+
+.acct .row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0}
+.acct .row span{color:var(--muted);font-size:12px}
+.acct .row b{font-weight:600;font-variant-numeric:tabular-nums;font-size:13px}
+.acct .row.big b{font-size:20px;font-weight:700}
+
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+input[type=number]{
+  width:100%;background:#141821;border:1px solid var(--line2);border-radius:8px;
+  padding:10px 12px;color:var(--text);font-size:14px;font-weight:600;
+  font-family:inherit;font-variant-numeric:tabular-nums;transition:border-color .14s;
+}
+input[type=number]:focus{outline:none;border-color:#3a4250}
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield}
+
+.quick{display:flex;gap:6px;margin-bottom:12px}
+.quick button{
+  flex:1;background:#141821;border:1px solid var(--line2);border-radius:7px;
+  color:var(--muted);padding:7px 0;font-size:12px;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:background .14s,color .14s;
+}
+.quick button:hover{background:#1c2029;color:var(--text)}
+
+.actions{display:flex;gap:8px;margin-bottom:10px}
+.actions .btn{flex:1;padding:11px 0}
+.btn.buy{background:#1d5c44;border-color:#1d5c44;color:#a8f0d3}
+.btn.buy:hover{background:#22694e}
+.btn.sell{background:#5c2530;border-color:#5c2530;color:#ffc2c8}
+.btn.sell:hover{background:#6b2a36}
+
+.feeinfo{font-size:11px;color:var(--muted)}
+.feeinfo b{color:var(--text);font-variant-numeric:tabular-nums}
+
+.log{display:flex;flex-direction:column;gap:6px}
+.log .empty{font-size:12px;color:var(--muted);padding:4px 0}
+.logitem{
+  display:flex;align-items:center;gap:8px;font-size:12px;
+  padding:7px 10px;border-radius:7px;background:#141821;
+}
+.logitem .t{font-weight:700;font-size:11px;padding:2px 6px;border-radius:4px}
+.t.buy{background:rgba(46,189,133,.15);color:var(--up)}
+.t.sell{background:rgba(240,97,109,.15);color:var(--down)}
+.logitem .q{color:var(--muted)}
+.logitem .p{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:600}
+
+#toast{
+  position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(8px);
+  background:#232833;color:#e6e8ec;padding:9px 18px;border-radius:8px;
+  font-size:13px;opacity:0;pointer-events:none;z-index:50;
+  transition:opacity .18s ease,transform .18s ease;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 46vh}
+  .side{border-left:none;border-top:1px solid var(--line)}
+  .metrics{display:none}
+  .hint{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <main class="main">
+    <header class="topbar">
+      <div class="ident">
+        <div class="sym">AAPL</div>
+        <div class="sub">无限模拟行情 · 5 分钟 K 线</div>
+      </div>
+      <div class="pricewrap">
+        <div class="price" id="price">--</div>
+        <div class="change" id="change">--</div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><span>今开</span><b id="mOpen">--</b></div>
+        <div class="metric"><span>最高</span><b id="mHigh">--</b></div>
+        <div class="metric"><span>最低</span><b id="mLow">--</b></div>
+        <div class="metric"><span>时间</span><b id="mClock">--</b></div>
+      </div>
+    </header>
+
+    <div class="chartwrap"><canvas id="chart"></canvas></div>
+
+    <footer class="toolbar">
+      <button class="btn primary" id="playBtn">暂停</button>
+      <div class="seg" id="speedSeg">
+        <button data-speed="800">慢</button>
+        <button data-speed="300" class="on">正常</button>
+        <button data-speed="120">快</button>
+        <button data-speed="40">极速</button>
+      </div>
+      <button class="btn" id="resetBtn">重置</button>
+      <div class="spacer"></div>
+      <div class="hint">滚轮缩放 · 拖动平移 · 双击回到最新</div>
+    </footer>
+  </main>
+
+  <aside class="side">
+    <section class="card">
+      <h3>账户</h3>
+      <div class="acct">
+        <div class="row big"><span>总资产</span><b id="aTotal">$100,000.00</b></div>
+        <div class="row"><span>现金</span><b id="aCash">$100,000.00</b></div>
+        <div class="row"><span>持仓市值</span><b id="aMv">$0.00</b></div>
+        <div class="row"><span>累计盈亏</span><b id="aPnl">$0.00</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>交易</h3>
+      <div class="field">
+        <label>数量（股）</label>
+        <input type="number" id="qty" value="100" min="1" step="1">
+      </div>
+      <div class="quick">
+        <button data-frac="0.25">1/4</button>
+        <button data-frac="0.5">1/2</button>
+        <button data-frac="1">全部</button>
+      </div>
+      <div class="actions">
+        <button class="btn buy" id="buyBtn">买入</button>
+        <button class="btn sell" id="sellBtn">卖出</button>
+      </div>
+      <div class="feeinfo">手续费 0.03% · 最多可买 <b id="maxBuy">0</b> 股</div>
+    </section>
+
+    <section class="card">
+      <h3>持仓</h3>
+      <div class="acct">
+        <div class="row"><span>持股</span><b id="pShares">0</b></div>
+        <div class="row"><span>成本价</span><b id="pCost">--</b></div>
+        <div class="row"><span>市值</span><b id="pMv">$0.00</b></div>
+        <div class="row"><span>浮动盈亏</span><b id="pPnl">$0.00</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>成交记录</h3>
+      <div class="log" id="log"><div class="empty">暂无成交</div></div>
+    </section>
+  </aside>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const BARS_PER_DAY = 78;     // 5-min bars 09:30-16:00
+const FEE = 0.0003;
+const INITIAL = 100000;
+const MAX_BARS = 20000;      // bounded memory, infinite global time
+const PRUNE_CHUNK = 2000;
+
+function randn(){
+  let u = 0, v = 0;
+  while (u === 0) u = Math.random();
+  while (v === 0) v = Math.random();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+function clamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+function money(v){
+  if (!Number.isFinite(v)) v = 0;
+  const s = Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return (v < 0 ? '-$' : '$') + s;
+}
+
+/* 全局时间索引 + 本地滑动窗口 */
+function globalIndexOf(localIdx){
+  return state.baseIndex + localIdx;
+}
+function timeLabelByGlobal(g){
+  const n = g % BARS_PER_DAY;
+  const t = 9*60 + 30 + n*5;
+  const h = Math.floor(t/60), m = t%60;
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+}
+function dayLabelByGlobal(g){
+  return Math.floor(g / BARS_PER_DAY) + 1;
+}
+
+const state = {
+  bars: [],
+  baseIndex: 0,          // 对应 bars[0] 的全局索引
+  globalCount: 0,        // 无限增长的K线总数
+  cash: INITIAL,
+  shares: 0,
+  avgCost: 0,
+  running: true,
+  speed: 300,
+  follow: true,
+  rightIndex: 0,         // 本地索引，仅在非follow时使用
+  barSpacing: 9,         // 必须为整数，防止绘制断层
+  hoverIndex: -1,
+  hoverY: null,
+};
+
+/* 平滑趋势状态 */
+let regime = {
+  drift: 0.00018,
+  targetDrift: 0.00018,
+  vol: 0.0016,
+  anchor: 185,
+  left: 80
+};
+
+function nextRegime(){
+  const r = Math.random();
+  if (r < 0.36){
+    regime.targetDrift = 0.00008 + Math.random()*0.00032;
+    regime.vol = 0.0011 + Math.random()*0.0010;
+    regime.left = 30 + (Math.random()*70|0);
+  } else if (r < 0.72){
+    regime.targetDrift = -(0.00008 + Math.random()*0.00032);
+    regime.vol = 0.0011 + Math.random()*0.0010;
+    regime.left = 30 + (Math.random()*70|0);
+  } else {
+    regime.targetDrift = (Math.random()-0.5)*0.00016;
+    regime.vol = 0.0007 + Math.random()*0.0007;
+    regime.left = 20 + (Math.random()*50|0);
+  }
+}
+
+function pruneIfNeeded(){
+  if (state.bars.length <= MAX_BARS) return;
+  const cut = Math.min(PRUNE_CHUNK, state.bars.length - 1);
+  state.bars.splice(0, cut);
+  state.baseIndex += cut;
+  if (!state.follow){
+    state.rightIndex = clamp(state.rightIndex - cut, 0, state.bars.length - 1);
+  }
+  if (state.hoverIndex >= 0){
+    state.hoverIndex -= cut;
+  }
+}
+
+/* 生成一根连续、无断层的K线 */
+function stepBar(){
+  const prev = state.bars[state.bars.length - 1];
+  const g = state.globalCount;
+  const isDayStart = g > 0 && g % BARS_PER_DAY === 0;
+
+  // 平滑均值回归锚点，防止无限时长漂移到0或无穷大
+  regime.anchor += (188 - regime.anchor) * 0.0008 + randn() * 0.06;
+  regime.anchor = clamp(regime.anchor, 80, 420);
+
+  if (--regime.left <= 0) nextRegime();
+  // 漂移平滑趋近目标值，避免趋势突变造成断层
+  regime.drift += (regime.targetDrift - regime.drift) * 0.02;
+
+  let open;
+  if (!prev){
+    open = 185;
+  } else {
+    // 极小跳空，保留连续性，不产生剧烈断层
+    const gap = randn() * 0.00025 + (isDayStart ? randn() * 0.0006 : 0);
+    open = prev.c * (1 + clamp(gap, -0.0018, 0.0018));
+  }
+
+  const sub = 14;
+  const drift = regime.drift / sub;
+  const vol = regime.vol / Math.sqrt(sub);
+  let p = open, hi = open, lo = open;
+
+  for (let i = 0; i < sub; i++){
+    const pull = ((regime.anchor - p) / Math.max(p, 1)) * 0.00018 / sub;
+    p *= 1 + drift + vol * randn() + pull;
+    p = Math.max(1, p);
+    if (p > hi) hi = p;
+    if (p < lo) lo = p;
+  }
+
+  const close = p;
+  const rangeRatio = Math.abs(close - open) / Math.max(open, 1);
+  const v = Math.round(380000 + rangeRatio * 3.8e7 + Math.random() * 260000);
+
+  state.bars.push({
+    o: open,
+    h: Math.max(hi, open, close),
+    l: Math.min(lo, open, close),
+    c: close,
+    v
+  });
+  state.globalCount++;
+  pruneIfNeeded();
+}
+
+/* =========================================================
+   Canvas 绘制 —— 严格整数像素对齐，防断层
+   ========================================================= */
+const C = {
+  bg:'#0f1115', grid:'#191c23', axis:'#5b6472',
+  up:'#2ebd85', down:'#f0616d',
+  upSoft:'rgba(46,189,133,.30)', downSoft:'rgba(240,97,109,.30)',
+  cross:'#3a4250', text:'#c8cdd6',
+};
+
+const canvas = $('chart');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+const PAD = { l:12, r:76, t:18, b:30 };
+
+function fitCanvas(){
+  const r = canvas.parentElement.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
+  DPR = window.devicePixelRatio || 1;
+  W = Math.floor(r.width);
+  H = Math.floor(r.height);
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  draw();
+}
+
+function layout(){
+  const plotW = Math.max(40, W - PAD.l - PAD.r);
+  const plotH = Math.max(40, H - PAD.t - PAD.b);
+  const volH = Math.min(56, Math.max(20, Math.floor(plotH * 0.15)));
+  const priceH = Math.max(30, plotH - volH - 12);
+  const spacing = Math.max(4, Math.min(30, Math.round(state.barSpacing)));
+  state.barSpacing = spacing;
+
+  const count = Math.max(6, Math.floor(plotW / spacing));
+  const maxLocal = Math.max(0, state.bars.length - 1);
+
+  let endLocal;
+  if (state.follow) {
+    endLocal = maxLocal;
+  } else {
+    endLocal = clamp(Math.round(state.rightIndex), 0, maxLocal);
+  }
+  const startLocal = Math.max(0, endLocal - count + 1);
+
+  return { plotW, plotH, volH, priceH, spacing, count, startLocal, endLocal };
+}
+
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  if (!state.bars.length || W < 20 || H < 20) return;
+
+  const { plotW, plotH, volH, priceH, spacing, startLocal, endLocal } = layout();
+
+  let minP = Infinity, maxP = -Infinity, maxV = 0;
+  for (let i = startLocal; i <= endLocal; i++){
+    const b = state.bars[i];
+    if (!b) continue;
+    if (b.l < minP) minP = b.l;
+    if (b.h > maxP) maxP = b.h;
+    if (b.v > maxV) maxV = b.v;
+  }
+  if (!Number.isFinite(minP) || !Number.isFinite(maxP)) return;
+  if (maxP - minP < 0.01){ maxP += 1; minP -= 1; }
+
+  const rawSpan = maxP - minP;
+  const padP = rawSpan * 0.08 || 1;
+  minP -= padP;
+  maxP += padP;
+  const span = Math.max(0.01, maxP - minP);
+
+  const slotXOf = i => PAD.l + (i - startLocal) * spacing;
+  const centerXOf = i => slotXOf(i) + Math.floor(spacing / 2) + 0.5;
+  const yOf = p => PAD.t + (maxP - p) / span * priceH;
+
+  const bodyW = Math.max(1, spacing - (spacing >= 8 ? 3 : 2));
+  const bodyOffset = Math.floor((spacing - bodyW) / 2);
+
+  // 裁剪主绘图区，防止任何元素溢出造成视觉断层
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(PAD.l, PAD.t - 10, plotW + 1, priceH + volH + 22);
+  ctx.clip();
+
+  // 水平网格 & 价格轴
+  ctx.font = '11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.lineWidth = 1;
+
+  const ROWS = 5;
+  for (let r = 0; r <= ROWS; r++){
+    const p = maxP - span * r / ROWS;
+    const y = Math.floor(yOf(p)) + 0.5;
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(PAD.l + plotW, y); ctx.stroke();
+
+    ctx.fillStyle = C.axis;
+    ctx.fillText(p.toFixed(2), PAD.l + plotW + 9, y);
+  }
+
+  // 垂直网格 & 时间轴
+  const vstep = Math.max(1, Math.round(80 / spacing));
+  ctx.textAlign = 'center';
+  for (let i = startLocal; i <= endLocal; i++){
+    if (i % vstep !== 0) continue;
+    const x = Math.floor(centerXOf(i)) + 0.5;
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, PAD.t + plotH); ctx.stroke();
+
+    const g = globalIndexOf(i);
+    ctx.fillStyle = C.axis;
+    ctx.fillText(timeLabelByGlobal(g), x, PAD.t + plotH + 16);
+  }
+
+  // 成交量
+  const volTop = PAD.t + priceH + 12;
+  for (let i = startLocal; i <= endLocal; i++){
+    const b = state.bars[i];
+    const up = b.c >= b.o;
+    const bh = maxV ? Math.max(0, Math.round((b.v / maxV) * volH)) : 0;
+    const bx = slotXOf(i) + bodyOffset;
+    ctx.fillStyle = up ? C.upSoft : C.downSoft;
+    if (bh > 0){
+      ctx.fillRect(bx, volTop + volH - bh, bodyW, bh);
+    }
+  }
+
+  // K线
+  for (let i = startLocal; i <= endLocal; i++){
+    const b = state.bars[i];
+    const up = b.c >= b.o;
+    const col = up ? C.up : C.down;
+    const cx = centerXOf(i);
+    const x = Math.floor(cx) + 0.5;
+
+    // 影线
+    ctx.strokeStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(x, Math.floor(yOf(b.h)) + 0.5);
+    ctx.lineTo(x, Math.floor(yOf(b.l)) + 0.5);
+    ctx.stroke();
+
+    // 实体
+    const yTop = Math.floor(yOf(Math.max(b.o, b.c)));
+    const yBot = Math.floor(yOf(Math.min(b.o, b.c)));
+    const bh = Math.max(1, yBot - yTop);
+    ctx.fillStyle = col;
+    ctx.fillRect(slotXOf(i) + bodyOffset, yTop, bodyW, bh);
+  }
+
+  // 现价线
+  const lastLocal = state.bars.length - 1;
+  const lastBar = state.bars[lastLocal];
+  const yLast = Math.floor(yOf(lastBar.c)) + 0.5;
+  if (yLast > PAD.t && yLast < PAD.t + priceH){
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = lastBar.c >= lastBar.o ? C.up : C.down;
+    ctx.beginPath();
+    ctx.moveTo(PAD.l, yLast);
+    ctx.lineTo(PAD.l + plotW, yLast);
+    ctx.stroke();
+    ctx.restore();
+
+    const label = lastBar.c.toFixed(2);
+    const tw = Math.max(50, ctx.measureText(label).width + 14);
+    const bx = PAD.l + plotW + 4;
+    const by = yLast - 9;
+    ctx.fillStyle = lastBar.c >= lastBar.o ? C.up : C.down;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, by, tw, 18, 4);
+    else ctx.rect(bx, by, tw, 18);
+    ctx.fill();
+
+    ctx.fillStyle = '#0f1115';
+    ctx.textAlign = 'left';
+    ctx.fillText(label, bx + 7, yLast);
+  }
+
+  // 十字光标
+  if (state.hoverIndex >= startLocal && state.hoverIndex <= endLocal && state.bars[state.hoverIndex]){
+    const hb = state.bars[state.hoverIndex];
+    const hx = Math.floor(centerXOf(state.hoverIndex)) + 0.5;
+
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = C.cross;
+    ctx.beginPath(); ctx.moveTo(hx, PAD.t); ctx.lineTo(hx, PAD.t + plotH); ctx.stroke();
+
+    if (state.hoverY != null && state.hoverY > PAD.t && state.hoverY < PAD.t + priceH){
+      const hy = Math.floor(state.hoverY) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(PAD.l, hy);
+      ctx.lineTo(PAD.l + plotW, hy);
+      ctx.stroke();
+
+      const hp = maxP - (state.hoverY - PAD.t) / priceH * span;
+      ctx.fillStyle = '#232833';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(PAD.l + plotW + 4, state.hoverY - 9, 64, 18, 4);
+      else ctx.rect(PAD.l + plotW + 4, state.hoverY - 9, 64, 18);
+      ctx.fill();
+
+      ctx.fillStyle = C.text;
+      ctx.textAlign = 'left';
+      ctx.fillText(hp.toFixed(2), PAD.l + plotW + 11, state.hoverY);
+    }
+    ctx.restore();
+
+    const g = globalIndexOf(state.hoverIndex);
+    const info = `D${dayLabelByGlobal(g)} ${timeLabelByGlobal(g)}   `
+      + `开 ${hb.o.toFixed(2)}  高 ${hb.h.toFixed(2)}  低 ${hb.l.toFixed(2)}  收 ${hb.c.toFixed(2)}`;
+    ctx.font = '11px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = C.text;
+    ctx.fillText(info, PAD.l + 6, PAD.t - 5);
+  }
+
+  ctx.restore();
+}
+
+/* =========================================================
+   交易与UI
+   ========================================================= */
+function currentPrice(){
+  const b = state.bars[state.bars.length - 1];
+  return b ? b.c : 0;
+}
+
+function logTrade(side, qty, price, pnl){
+  const box = $('log');
+  const empty = box.querySelector('.empty');
+  if (empty) empty.remove();
+
+  const el = document.createElement('div');
+  el.className = 'logitem';
+  let right = `$${price.toFixed(2)}`;
+  if (side === 'sell'){
+    const cls = pnl >= 0 ? 'var(--up)' : 'var(--down)';
+    right = `<span style="color:${cls}">${pnl >= 0 ? '+' : ''}${money(pnl)}</span>`;
+  }
+  el.innerHTML = `<span class="t ${side}">${side === 'buy' ? '买入' : '卖出'}</span>`
+    + `<span class="q">${qty} 股</span>`
+    + `<span class="p">${right}</span>`;
+  box.prepend(el);
+  while (box.children.length > 40) box.removeChild(box.lastChild);
+}
+
+function buy(){
+  const qty = parseInt($('qty').value, 10);
+  if (!qty || qty <= 0){ toast('请输入有效数量'); return; }
+  const price = currentPrice();
+  if (!price) return;
+  const cost = price * qty * (1 + FEE);
+  if (cost > state.cash + 1e-6){ toast('资金不足'); return; }
+
+  state.cash -= cost;
+  const ns = state.shares + qty;
+  state.avgCost = (state.avgCost * state.shares + price * qty) / ns;
+  state.shares = ns;
+
+  logTrade('buy', qty, price, 0);
+  updateUI();
+  toast(`买入 ${qty} 股 @ $${price.toFixed(2)}`);
+}
+
+function sell(){
+  let qty = parseInt($('qty').value, 10);
+  if (!qty || qty <= 0){ toast('请输入有效数量'); return; }
+  if (state.shares <= 0){ toast('当前没有持仓'); return; }
+  if (qty > state.shares) qty = state.shares;
+
+  const price = currentPrice();
+  const pnl = (price - state.avgCost) * qty;
+  state.cash += price * qty * (1 - FEE);
+  state.shares -= qty;
+  if (state.shares === 0) state.avgCost = 0;
+
+  logTrade('sell', qty, price, pnl);
+  updateUI();
+  toast(`卖出 ${qty} 股 @ $${price.toFixed(2)}`);
+}
+
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1400);
+}
+
+function updateUI(){
+  if (!state.bars.length) return;
+
+  const lastLocal = state.bars.length - 1;
+  const lastGlobal = globalIndexOf(lastLocal);
+  const last = state.bars[lastLocal];
+  const price = last.c;
+
+  const dayStartGlobal = lastGlobal - (lastGlobal % BARS_PER_DAY);
+  const dayStartLocal = dayStartGlobal - state.baseIndex;
+  const dayOpen = (dayStartLocal >= 0 && state.bars[dayStartLocal])
+    ? state.bars[dayStartLocal].o
+    : state.bars[0].o;
+
+  let dh = -Infinity, dl = Infinity;
+  const startLoop = Math.max(0, dayStartLocal);
+  for (let i = startLoop; i <= lastLocal; i++){
+    const b = state.bars[i];
+    if (b.h > dh) dh = b.h;
+    if (b.l < dl) dl = b.l;
+  }
+  if (!Number.isFinite(dh)) dh = last.h;
+  if (!Number.isFinite(dl)) dl = last.l;
+
+  const chg = price - dayOpen;
+  const chgPct = dayOpen ? chg / dayOpen * 100 : 0;
+
+  const pEl = $('price');
+  pEl.textContent = price.toFixed(2);
+  pEl.className = 'price ' + (chg >= 0 ? 'up' : 'down');
+
+  const cEl = $('change');
+  cEl.textContent = `${chg >= 0 ? '+' : ''}${chg.toFixed(2)} (${chg >= 0 ? '+' : ''}${chgPct.toFixed(2)}%)`;
+  cEl.className = 'change ' + (chg >= 0 ? 'up' : 'down');
+
+  $('mOpen').textContent = dayOpen.toFixed(2);
+  $('mHigh').textContent = dh.toFixed(2);
+  $('mLow').textContent = dl.toFixed(2);
+  $('mClock').textContent = `D${dayLabelByGlobal(lastGlobal)} ${timeLabelByGlobal(lastGlobal)}`;
+
+  const mv = state.shares * price;
+  const total = state.cash + mv;
+  const unreal = state.shares ? (price - state.avgCost) * state.shares : 0;
+  const totalPnl = total - INITIAL;
+
+  $('aTotal').textContent = money(total);
+  $('aCash').textContent = money(state.cash);
+  $('aMv').textContent = money(mv);
+
+  const ap = $('aPnl');
+  ap.textContent = money(totalPnl);
+  ap.style.color = totalPnl >= 0 ? 'var(--up)' : 'var(--down)';
+
+  $('pShares').textContent = state.shares;
+  $('pCost').textContent = state.shares ? '$' + state.avgCost.toFixed(2) : '--';
+  $('pMv').textContent = money(mv);
+
+  const pp = $('pPnl');
+  pp.textContent = (unreal >= 0 ? '+' : '') + money(unreal);
+  pp.style.color = unreal >= 0 ? 'var(--up)' : 'var(--down)';
+
+  const maxQ = Math.floor(state.cash / (Math.max(price, 0.01) * (1 + FEE)));
+  $('maxBuy').textContent = maxQ;
+}
+
+/* 模拟循环 */
+let loopTimer = null;
+
+function loop(){
+  if (!state.running) return;
+  stepBar();
+  draw();
+  updateUI();
+  loopTimer = setTimeout(loop, state.speed);
+}
+
+function startLoop(){
+  state.running = true;
+  $('playBtn').textContent = '暂停';
+  clearTimeout(loopTimer);
+  loopTimer = setTimeout(loop, state.speed);
+}
+
+function stopLoop(){
+  state.running = false;
+  $('playBtn').textContent = '播放';
+  clearTimeout(loopTimer);
+}
+
+function reset(){
+  stopLoop();
+
+  state.bars = [];
+  state.baseIndex = 0;
+  state.globalCount = 0;
+  state.cash = INITIAL;
+  state.shares = 0;
+  state.avgCost = 0;
+  state.follow = true;
+  state.rightIndex = 0;
+  state.barSpacing = 9;
+  state.hoverIndex = -1;
+  state.hoverY = null;
+
+  regime = {
+    drift: 0.00018,
+    targetDrift: 0.00018,
+    vol: 0.0016,
+    anchor: 185,
+    left: 80
+  };
+
+  // 预生成100根连续K线
+  for (let i = 0; i < 100; i++) stepBar();
+
+  $('log').innerHTML = '<div class="empty">暂无成交</div>';
+  $('qty').value = 100;
+
+  draw();
+  updateUI();
+  startLoop();
+}
+
+/* 交互 */
+canvas.addEventListener('mousemove', e => {
+  const r = canvas.getBoundingClientRect();
+  const mx = e.clientX - r.left;
+  const my = e.clientY - r.top;
+
+  if (!state.bars.length) return;
+  const { startLocal, endLocal, spacing } = layout();
+  let idx = Math.floor((mx - PAD.l) / spacing) + startLocal;
+  idx = clamp(idx, startLocal, endLocal);
+
+  state.hoverIndex = idx;
+  state.hoverY = my;
+  draw();
+});
+
+canvas.addEventListener('mouseleave', () => {
+  state.hoverIndex = -1;
+  state.hoverY = null;
+  draw();
+});
+
+let dragging = false, dragX = 0, dragRight = 0;
+
+canvas.addEventListener('mousedown', e => {
+  if (!state.bars.length) return;
+  dragging = true;
+  dragX = e.clientX;
+  dragRight = state.follow ? state.bars.length - 1 : state.rightIndex;
+  state.follow = false;
+  state.rightIndex = dragRight;
+  canvas.style.cursor = 'grabbing';
+});
+
+window.addEventListener('mouseup', () => {
+  if (!dragging) return;
+  dragging = false;
+  canvas.style.cursor = 'crosshair';
+});
+
+window.addEventListener('mousemove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - dragX;
+  const delta = Math.round(-dx / state.barSpacing);
+  state.rightIndex = clamp(dragRight + delta, 0, state.bars.length - 1);
+  draw();
+});
+
+canvas.addEventListener('wheel', e => {
+  e.preventDefault();
+  const old = state.barSpacing;
+  const next = Math.round(old * (e.deltaY > 0 ? 0.9 : 1.1));
+  state.barSpacing = clamp(next, 4, 30);
+  draw();
+}, { passive: false });
+
+canvas.addEventListener('dblclick', () => {
+  state.follow = true;
+  draw();
+});
+
+$('playBtn').addEventListener('click', () => {
+  if (state.running) stopLoop();
+  else startLoop();
+});
+
+$('speedSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  [...$('speedSeg').children].forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  state.speed = parseInt(btn.dataset.speed, 10);
+  if (state.running) startLoop();
+});
+
+$('resetBtn').addEventListener('click', reset);
+$('buyBtn').addEventListener('click', buy);
+$('sellBtn').addEventListener('click', sell);
+
+document.querySelectorAll('.quick button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const frac = parseFloat(btn.dataset.frac);
+    const price = currentPrice();
+    if (!price) return;
+    const maxQ = Math.floor(state.cash / (price * (1 + FEE)));
+    $('qty').value = frac === 1 ? Math.max(1, maxQ) : Math.max(1, Math.floor(maxQ * frac));
+  });
+});
+
+new ResizeObserver(fitCanvas).observe(canvas.parentElement);
+window.addEventListener('resize', fitCanvas);
+
+reset();
+fitCanvas();
+</script>
+</body>
+</html>
